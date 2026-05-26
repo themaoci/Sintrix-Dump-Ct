@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>104</ID>
+      <Description>"-&gt; Start Table &lt;-"</Description>
+      <Options moHideChildren="1"/>
+      <LastState/>
+      <Color>00FF00</Color>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local function startTable(process, title, footer)
+  OpenProcess(process);
+  if process ~= process or (readInteger(process) == nil) then
+     error(ShowMessage("Failed To Attach To Process"))
+  end
+  --Set Window Title
+  if not((MainForm.Caption):match(title)) then
+  MainForm.Caption = title..' ~ '..MainForm.Caption
+  end
+
+  --Credits
+  if MainForm.lblSigned.Caption:match(footer) == nil then
+    local Main = MainForm.lblSigned
+    local MadeBy = createPanel(Main.Parent)
+
+
+    MadeBy.AutoSize = true
+    MadeBy.Anchors = '[akTop,akRight,akLeft]'
+    MadeBy.AnchorSideTop.Control = MadeBy.Parent
+    MadeBy.AnchorSideTop.Side = asrCenter
+    MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+    MadeBy.AnchorSideRight.Side = asrLeft
+    MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+    MadeBy.AnchorSideLeft.Side = asrRight
+
+    Main.Parent = MadeBy
+    Main.Visible = true
+    Main.Caption = footer
+    Main.Font.Size = 12
+    Main.Font.Style = '[fsBold]'
+    Main.Font.Quality = 'fqCleartypeNatural'
+    Main.AnchorSideTop.Control = MadeBy
+    Main.AnchorSideTop.Side = asrCenter
+    Main.AnchorSideLeft.Control = MadeBy
+    Main.AnchorSideLeft.Side = asrCenter
+  end
+end
+registerLuaFunctionHighlight("startTable")
+startTable('Spiritfarer.exe','Spiritfarer v0.6','By Sintrix.net / Build 9986620')
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+{$Lua}
+cycleFullCompact(nil,false);
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>434</ID>
+          <Description>"-&gt; Initialize (after select save)"</Description>
+          <Options moHideChildren="1"/>
+          <LastState/>
+          <Color>FFFF00</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$Lua}
+--dont run on syntaxcheck
+if syntaxcheck then return end
+
+-- setup monopipe
+if not monopipe then
+   if LaunchMonoDataCollector() == 0 then
+      ShowMessage('Failed To Launch Mono Data Collector')
+   end
+end
+
+function mono_name_getStaticFieldValue(domain, classname, staticfield)
+  local cid = mono_findClass(domain,classname)
+  local fields = mono_class_enumFields(cid, true)
+  for i in pairs(fields) do
+      if fields[i].isStatic and fields[i].name == staticfield then
+         local result = mono_class_getStaticFieldValue(cid, fields[i].field)
+         return result
+      end
+  end
+end
+registerLuaFunctionHighlight("mono_name_getStaticFieldValue")
+
+-- mono_name_getStaticFieldValue(domain, classname, staticfield)
+function mono_invoker(domain, classname, funcname, address, args)
+  address = address or 0x0
+  args = args or {}
+  local method = mono_findMethod(domain, classname, funcname)
+  return mono_invoke_method(domain, method, address, args)
+end
+registerLuaFunctionHighlight("mono_invoker")
+
+mainInventory = mono_invoker('','GameUtil','get_MainInventory')
+maininvstr = string.format("0x%x", mainInventory)
+
+
+
+{$asm}
+[DISABLE]
+{$lua}
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>13045</ID>
+              <Description>"Add Glims When open Inventory"</Description>
+              <Options moHideChildren="1"/>
+              <LastState/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  Spiritfarer.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  setmoney  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, PlayerGlimValuePiece:UpdateGlimValue+69)
+
+alloc(newmem,1024)
+alloc(obytes_setmoney, 10)
+label(return code)
+
+registersymbol(obytes_setmoney addamt)
+
+obytes_setmoney:
+readmem(address, 10)
+
+newmem:
+
+code:
+
+ push rbx
+ mov rbx,[addamt]
+ add [rax+30],rbx
+ pop rbx
+ movsxd  rax,dword ptr [rax+30]
+ cvtsi2ss xmm0,eax
+ jmp return
+
+addamt:
+dd #10000
+
+address:
+ jmp newmem
+ nop 3
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_setmoney, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>13046</ID>
+                  <Description>"Amount"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>addamt</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>13052</ID>
+              <Description>"Items Don't Decrease"</Description>
+              <LastState/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+ItemStack:Remove:
+db c3
+ 
+ 
+[DISABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+ItemStack:Remove:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>90593</ID>
+              <Description>"-&gt; Boat Speed"</Description>
+              <Options moHideChildren="1"/>
+              <LastState/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  Spiritfarer.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  boatspeedmod  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, BoatMovementManager:Update+17)
+
+alloc(newmem,1024)
+alloc(obytes_boatspeedmod, 10)
+label(return code)
+
+registersymbol(obytes_boatspeedmod newboatspeed)
+
+obytes_boatspeedmod:
+readmem(address, 10)
+
+newmem:
+
+code:
+ push rbx
+ mov rbx,[newboatspeed]
+ mov [rsi+54],rbx
+ pop rbx
+ movss xmm0,[rsi+54]
+ //movss xmm0,[newboatspeed]
+ jmp return
+
+newboatspeed:
+dd (float)200
+
+address:
+ jmp newmem
+ return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_boatspeedmod, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>90594</ID>
+                  <Description>"Speed"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>newboatspeed</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>90598</ID>
+              <Description>"All Items Cheat ON"</Description>
+              <LastState/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+local args={}
+args[1]={}
+args[1].type=vtByte
+args[1].value= 1
+mono_invoker('', 'MainInventory','ToggleAllItemsCheat', maininvstr, args)
+
+if not syntaxcheck then
+   synchronize(createTimer,60,memrec.setActive,false)
+end
+
+{$asm}
+[DISABLE]
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>90599</ID>
+              <Description>"All Items Cheat OFF"</Description>
+              <LastState/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+
+--local method = mono_findMethod('', 'MainInventory', 'ToggleAllItemsCheat')
+local args={}
+args[1]={}
+args[1].type=vtByte
+args[1].value= 0
+mono_invoker('', 'MainInventory','ToggleAllItemsCheat', maininvstr, args)
+if not syntaxcheck then
+   synchronize(createTimer,60,memrec.setActive,false)
+end
+{$asm}
+[DISABLE]
+
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>435</ID>
+      <Description>"-&gt; Extra"</Description>
+      <Options moHideChildren="1"/>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>4080FF</Color>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>447</ID>
+          <Description>"Join Discord"</Description>
+          <LastState/>
+          <Color>8000FF</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$lua}
+shellExecute("https://discord.gg/n7QPrYn7p5")
+ 
+{$asm}
+[DISABLE]
+//code from here till the end of the code will be used to disable the cheat
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

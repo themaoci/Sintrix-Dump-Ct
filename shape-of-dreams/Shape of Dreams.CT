@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>44</ID>
+      <Description>"→ Enable (Auto-Attach Game Process)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Shape of Dreams.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Shape of Dreams Demo | Table v1.1 | Game Build 18128977";
+if not((MainForm.Caption):match("Shape of Dreams")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>66</ID>
+          <Description>"→ Initialize Mono"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>792</ID>
+              <Description>"Grab Hero Data"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>define(address,Hero:FrameUpdate)
+define(bytes,55 48 8B EC 48 81 EC 00 03 00 00)
+
+[ENABLE]
+
+//Send@FearlessRevolution|Sintrix
+
+assert(address,bytes)
+alloc(newmem,$1000,Hero:FrameUpdate)
+registersymbol(hero)
+label(code return hero)
+
+newmem:
+mov [hero],rcx
+code:
+  push rbp
+  mov rbp,rsp
+  sub rsp,00000300
+  jmp return
+
+hero:
+dq
+
+address:
+  jmp newmem
+  nop 6
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+
+  unregistersymbol(*)
+  dealloc(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>793</ID>
+                  <Description>"Health"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+168</Address>
+                  <Offsets>
+                    <Offset>1FC</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>795</ID>
+                      <Description>"Max Health"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>[hero]+168</Address>
+                      <Offsets>
+                        <Offset>218</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>794</ID>
+                  <Description>"Mana"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+168</Address>
+                  <Offsets>
+                    <Offset>200</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>796</ID>
+                      <Description>"Max Mana"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>[hero]+168</Address>
+                      <Offsets>
+                        <Offset>21C</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>797</ID>
+                  <Description>"Attack Damage"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+168</Address>
+                  <Offsets>
+                    <Offset>210</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>798</ID>
+                  <Description>"Shield"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+168</Address>
+                  <Offsets>
+                    <Offset>20C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>799</ID>
+                  <Description>" Experience"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[hero]+368</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author: Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Shape of Dreams.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>763</ID>
+      <Description>"✔ Verify Game Build"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://steamdb.info/app/2992820/patchnotes/")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 9/10/2025  	19906609"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

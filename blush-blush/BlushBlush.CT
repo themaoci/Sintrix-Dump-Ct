@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>14</ID>
+      <Description>"Initialize Mono"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>456</ID>
+          <Description>"Heart Requirements Met"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//Send@Sintrix?FearlessRevolution
+aobscanregion(heartReq,Girl:PerformUpdate+b7,Girl:PerformUpdate+10d,8B 87 98 00 00 00 35)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov [edi+98],#99999999999
+  mov eax,[edi+00000098]
+  jmp return
+
+heartReq:
+  jmp newmem
+  nop
+return:
+registersymbol(heartReq)
+
+[DISABLE]
+//Send@Sintrix?FearlessRevolutionBLE]
+
+heartReq:
+  db 8B 87 98 00 00 00
+//Send@Sintrix?FearlessRevolution
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>776</ID>
+          <Description>"No Cooldowns"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@Sintrix|FearlessRevolution
+define(address,Girl:Update+b)
+define(bytes,89 3C 24 90 E8 A4 89 7C FE)
+
+[ENABLE]
+//Send@Sintrix|FearlessRevolution
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+//Send@Sintrix|FearlessRevolution
+newmem:
+mov [rcx+74],(float)0
+mov [rcx+78],(float)0
+mov [rcx+7C],(float)0
+mov [rcx+80],(float)0
+mov [rcx+84],(float)0
+mov [rcx+88],(float)0
+mov [rcx+8C],(float)0
+mov [rcx+8C],(float)0
+mov [rcx+90],(float)0
+
+
+code:
+  mov [esp],edi
+  nop 
+  call Girl:get_GirlName
+  jmp return
+
+address:
+  jmp newmem
+  nop 4
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  //Send@Sintrix|FearlessRevolution
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>483</ID>
+          <Description>"Instant Date"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@sintrix|FearlessREvolution.com
+define(address,Date:PerformUpdate+502)
+define(bytes,89 04 24 39 00)
+
+[ENABLE]
+//Send@sintrix|FearlessREvolution.com
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+mov [edi+44],(float)0
+
+code:
+  mov [esp],eax
+  cmp [eax],eax
+  jmp return
+//Send@sintrix|FearlessREvolution.com
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+//Send@sintrix|FearlessREvolution.com
+
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>779</ID>
+          <Description>"Quick Max Job Level"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@Sintrix/FearlessRevolution
+define(address,Job2:PerformUpdate)
+define(bytes,55 8B EC 53 57)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+//Send@Sintrix/FearlessRevolution
+newmem:
+mov [eax+74],#99999999999
+
+code:
+  push ebp
+  mov ebp,esp
+  push ebx
+  push edi
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+//Send@Sintrix/FearlessRevolution
+dealloc(*)
+//Send@Sintrix/FearlessRevolution
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>474</ID>
+          <Description>"Rapid Hobbies"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@Sintrix
+define(address,Hobby2:get_BaseTime+63)
+define(bytes,DD 00 8D 65 FC)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000)
+label(code return)
+
+newmem:
+
+code:
+  fld qword ptr [new]
+  lea esp,[ebp-04]
+  jmp return
+
+new:
+dq (double)0.1
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>781</ID>
+          <Description>"Rapid Jobs"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@Sintrix/FearlessRevolution
+define(address,Job2:PerformUpdate+e4)
+define(bytes,D9 87 8C 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+mov [edi+8C],(float)999999999
+
+code:
+  fld dword ptr [edi+0000008C]
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+//Send@Sintrix/FearlessRevolution
+
+dealloc(*)
+//Send@Sintrix/FearlessRevolution
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author:  Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: BlushBlush.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>772</ID>
+      <Description>"✔ Table Version: 1.0"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>782</ID>
+      <Description>"Game Build: 17854799"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>773</ID>
+      <Description>"⚡ Discord "</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <CheatCodes>
+    <CodeEntry>
+      <Description>Change of mov [edi+60],eax</Description>
+      <AddressString>1DE408DD</AddressString>
+      <Before>
+        <Byte>8B</Byte>
+        <Byte>4D</Byte>
+        <Byte>A4</Byte>
+        <Byte>33</Byte>
+        <Byte>C1</Byte>
+      </Before>
+      <Actual>
+        <Byte>89</Byte>
+        <Byte>47</Byte>
+        <Byte>60</Byte>
+      </Actual>
+      <After>
+        <Byte>8B</Byte>
+        <Byte>87</Byte>
+        <Byte>C4</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of fld dword ptr [eax+74]</Description>
+      <AddressString>0EAFBD51</AddressString>
+      <Before>
+        <Byte>EC</Byte>
+        <Byte>08</Byte>
+        <Byte>8B</Byte>
+        <Byte>45</Byte>
+        <Byte>08</Byte>
+      </Before>
+      <Actual>
+        <Byte>D9</Byte>
+        <Byte>40</Byte>
+        <Byte>74</Byte>
+      </Actual>
+      <After>
+        <Byte>C9</Byte>
+        <Byte>C3</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>55</Byte>
+      </After>
+    </CodeEntry>
+  </CheatCodes>
+  <UserdefinedSymbols/>
+</CheatTable>

@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>452</ID>
+      <Description>"Enable"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Idle Cave Miner.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Idle Cave Miner v1.0";
+if not((MainForm.Caption):match("Idle Cave Miner")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('By Sintrix / Build 15433837') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'By Sintrix / Build 15433837'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+
+[DISABLE]
+{$Lua}
+cycleFullCompact(nil,false);
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>0</ID>
+          <Description>"Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>29</ID>
+              <Description>"Instant Complete Quests"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanmodule(questamt,GameAssembly.dll,F2 0F 10 70 18 83 B9 E0 00 00 00 00 EB)
+alloc(newmem,$1000,questamt)
+label(code return)
+
+newmem:
+
+code:
+  movsd xmm6,[new]
+  jmp return
+
+new:
+dq (double)-1
+
+questamt:
+  jmp newmem
+return:
+registersymbol(questamt)
+
+[DISABLE]
+
+questamt:
+  db F2 0F 10 70 18
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>20</ID>
+              <Description>"Instant Miner Deposit"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+//MinerController.GetDepositTime
+
+aobscanmodule(minerdepositspeed,GameAssembly.dll,F3 0F 59 C7 0F 28 7C 24 20 48 83 C4 40)
+alloc(newmem,$1000,minerdepositspeed)
+label(code return)
+
+newmem:
+
+code:
+  movss xmm7,[new]
+  mulss xmm0,xmm7
+  movaps xmm7,[rsp+20]
+  jmp return
+
+new:
+dd (float)-10
+
+minerdepositspeed:
+  jmp newmem
+  nop 4
+return:
+registersymbol(minerdepositspeed)
+
+[DISABLE]
+
+minerdepositspeed:
+  db F3 0F 59 C7 0F 28 7C 24 20
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>22</ID>
+              <Description>"Mining Speed Set To Max"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,"GameAssembly.dll"+312EB0)
+define(bytes,0F 29 74 24 20)
+//MinerStats.GetMiningSpeedString
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,"GameAssembly.dll"+312EB0)
+label(code return)
+
+newmem:
+movss xmm6,[new]
+
+code:
+  movaps [rsp+20],xmm6
+  jmp return
+
+new:
+dq (double)20
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // movaps [rsp+20],xmm6
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>3</ID>
+              <Description>"Free Upgrades (Coins)"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+//UpgradeProperties.GetTierCost
+aobscanmodule(upgradecost1,GameAssembly.dll,44 0F 10 47 60 83)
+alloc(newmem,$1000,upgradecost1)
+label(code return)
+
+newmem:
+
+code:
+  movups xmm8,[new1]
+  jmp return
+
+new1:
+dd #1
+
+upgradecost1:
+  jmp newmem
+return:
+registersymbol(upgradecost1)
+//UpgradeProperties.GetTierCost
+aobscanmodule(upgradecost2,GameAssembly.dll,0F 10 77 48 44 0F 10 47 60)
+alloc(newmem2,$1000,upgradecost2)
+label(code2 return2)
+
+newmem2:
+
+code2:
+  movups xmm6,[new2]
+  movups xmm8,[new2]
+  jmp return2
+
+new2:
+dd #1
+
+upgradecost2:
+  jmp newmem2
+  nop 4
+return2:
+registersymbol(upgradecost2)
+
+[DISABLE]
+
+upgradecost1:
+  db 44 0F 10 47 60
+upgradecost2:
+  db 0F 10 77 48 44 0F 10 47 60
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>35</ID>
+              <Description>"Free Forge Upgrades"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+GameAssembly.dll+3193EC:
+db 90 90 90
+
+[DISABLE]
+GameAssembly.dll+3193EC:
+db 3B 79 18
+//UpgradeCraftProperties.GetTierCost
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>37</ID>
+              <Description>"Forge Upgrades: Remove Floor Requirements"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+GameAssembly.dll+31999E:
+db 90 90 90
+
+[DISABLE]
+GameAssembly.dll+31999E:
+db 3B 41 2C
+//UpgradeCraft.IsLocked
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>5</ID>
+              <Description>"Free Miner Unlock"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+//Miner.get_UnlockCost
+
+aobscanmodule(minerunlock,GameAssembly.dll,0F 10 80 A8 00 00 00 48)
+alloc(newmem,$1000,minerunlock)
+label(code return)
+
+newmem:
+
+code:
+  movups xmm0,[rax+000000A8]
+  xorps xmm0,xmm0
+  jmp return
+
+minerunlock:
+  jmp newmem
+  nop 2
+return:
+registersymbol(minerunlock)
+
+[DISABLE]
+
+minerunlock:
+  db 0F 10 80 A8 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>8</ID>
+              <Description>"Free Miner Tier Upgrades"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+//Miner.get_NextTierCost
+
+aobscanmodule(minertiercost,GameAssembly.dll,0F 10 44 CA 20 0F 11 03)
+alloc(newmem,$1000,minertiercost)
+label(code return)
+
+newmem:
+
+code:
+  movups xmm0,[rdx+rcx*8+20]
+  xorps xmm0,xmm0
+  jmp return
+
+minertiercost:
+  jmp newmem
+return:
+registersymbol(minertiercost)
+
+[DISABLE]
+
+minertiercost:
+  db 0F 10 44 CA 20
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>17</ID>
+              <Description>"Free Miner Skins + No Floor Requirement"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address2,"GameAssembly.dll"+312B95)
+define(bytes2,3B 47 40 0F 8C 8B 00 00 00)
+
+[ENABLE]
+//MinerSkinProperties.GetSkinStringCost
+aobscanmodule(minerskincost,GameAssembly.dll,0F 10 47 30 48 8B 15 46 C8 F3 01)
+alloc(newmem,$1000,minerskincost)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movups xmm0,[rdi+30]
+  xorps xmm0,xmm0
+  mov rdx,[GameAssembly.dll+224F390]
+  jmp return
+
+minerskincost:
+  jmp newmem
+  nop 6
+return:
+registersymbol(minerskincost)
+
+assert(address2,bytes2)
+alloc(newmem2,$1000,"GameAssembly.dll"+312B95)
+label(code2 return2)
+
+newmem2:
+
+code2:
+  mov [rdi+40],#0
+  cmp eax,[rdi+40]
+  jl GameAssembly.dll+312C29
+  jmp return2
+
+address2:
+  jmp newmem2
+  nop 4
+return2:
+
+[DISABLE]
+
+minerskincost:
+  db 0F 10 47 30 48 8B 15 46 C8 F3 01
+
+address2:
+  db bytes2
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>453</ID>
+      <Description>"Extra"</Description>
+      <Options moHideChildren="1"/>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>454</ID>
+          <Description>"Credits: Send"</Description>
+          <GroupHeader>1</GroupHeader>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>67</ID>
+      <Description>"Join our Discord server for updates, tables, and more!"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <CheatCodes>
+    <CodeEntry>
+      <Description>Change of movss xmm1,[rbx+04]</Description>
+      <AddressString>GameAssembly.dll+313115</AddressString>
+      <Before>
+        <Byte>0B</Byte>
+        <Byte>94</Byte>
+        <Byte>07</Byte>
+        <Byte>02</Byte>
+        <Byte>01</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>4B</Byte>
+        <Byte>04</Byte>
+      </Actual>
+      <After>
+        <Byte>0F</Byte>
+        <Byte>2F</Byte>
+        <Byte>0D</Byte>
+        <Byte>C7</Byte>
+        <Byte>FD</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of cmp byte ptr [GameAssembly.dll+238C599],00</Description>
+      <AddressString>GameAssembly.dll+32401A</AddressString>
+      <Before>
+        <Byte>57</Byte>
+        <Byte>48</Byte>
+        <Byte>83</Byte>
+        <Byte>EC</Byte>
+        <Byte>20</Byte>
+      </Before>
+      <Actual>
+        <Byte>80</Byte>
+        <Byte>3D</Byte>
+        <Byte>78</Byte>
+        <Byte>85</Byte>
+        <Byte>06</Byte>
+        <Byte>02</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>48</Byte>
+        <Byte>8B</Byte>
+        <Byte>F9</Byte>
+        <Byte>48</Byte>
+        <Byte>63</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of cmp dword ptr [rcx+000000E0],00</Description>
+      <AddressString>GameAssembly.dll+319358</AddressString>
+      <Before>
+        <Byte>70</Byte>
+        <Byte>44</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>00</Byte>
+      </Before>
+      <Actual>
+        <Byte>83</Byte>
+        <Byte>B9</Byte>
+        <Byte>E0</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>75</Byte>
+        <Byte>05</Byte>
+        <Byte>E8</Byte>
+        <Byte>DA</Byte>
+        <Byte>7C</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of cmp edi,[rcx+18]</Description>
+      <AddressString>GameAssembly.dll+3193EC</AddressString>
+      <Before>
+        <Byte>48</Byte>
+        <Byte>85</Byte>
+        <Byte>C9</Byte>
+        <Byte>74</Byte>
+        <Byte>2E</Byte>
+      </Before>
+      <Actual>
+        <Byte>3B</Byte>
+        <Byte>79</Byte>
+        <Byte>18</Byte>
+      </Actual>
+      <After>
+        <Byte>7F</Byte>
+        <Byte>24</Byte>
+        <Byte>73</Byte>
+        <Byte>2D</Byte>
+        <Byte>48</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of cmp eax,[rcx+2C]</Description>
+      <AddressString>GameAssembly.dll+31999E</AddressString>
+      <Before>
+        <Byte>48</Byte>
+        <Byte>85</Byte>
+        <Byte>C9</Byte>
+        <Byte>74</Byte>
+        <Byte>0C</Byte>
+      </Before>
+      <Actual>
+        <Byte>3B</Byte>
+        <Byte>41</Byte>
+        <Byte>2C</Byte>
+      </Actual>
+      <After>
+        <Byte>0F</Byte>
+        <Byte>9C</Byte>
+        <Byte>C0</Byte>
+        <Byte>48</Byte>
+        <Byte>83</Byte>
+      </After>
+    </CodeEntry>
+  </CheatCodes>
+  <UserdefinedSymbols/>
+</CheatTable>

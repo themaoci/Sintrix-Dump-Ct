@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>780</ID>
+      <Description>"Grab Player Data"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+aobscanmodule(pPlayerData,GameAssembly.dll,0FB6??????????5FC3????????????????????????4889??????57488B??????0FB6??????????5FC3????????????????????????4889??????57488B??????0FB6??????????5FC3????????????????????????4889??????57488B??????8B????5FC34889??????57488B)
+alloc(newmem,$1000,pPlayerData)
+registersymbol(player)
+label(code return player)
+
+newmem:
+cmp [rax+A0],1
+jne code
+mov [player],rax
+
+code:
+  movzx eax,byte ptr [rax+000000A0]
+  jmp return
+
+player:
+dw
+
+pPlayerData:
+  jmp newmem
+  nop 2
+return:
+registersymbol(pPlayerData)
+
+[DISABLE]
+
+pPlayerData:
+  db 0F B6 80 A0 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>833</ID>
+          <Description>"Alt+A - Infinite Health"</Description>
+          <Options moRecursiveSetValue="1" moAlwaysHideChildren="1" moActivateChildrenAsWell="1" moDeactivateChildrenAsWell="1"/>
+          <GroupHeader>1</GroupHeader>
+          <Hotkeys>
+            <Hotkey>
+              <Action>Set Value</Action>
+              <Keys>
+                <Key>18</Key>
+                <Key>65</Key>
+              </Keys>
+              <Value>999999</Value>
+              <ID>0</ID>
+            </Hotkey>
+          </Hotkeys>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>785</ID>
+              <Description>"Player HP 1"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[player]+18</Address>
+              <Offsets>
+                <Offset>28</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>787</ID>
+              <Description>"Player HP 2"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[player]+18</Address>
+              <Offsets>
+                <Offset>30</Offset>
+              </Offsets>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>844</ID>
+          <Description>"Alt+S - Super Damage"</Description>
+          <Options moRecursiveSetValue="1" moAlwaysHideChildren="1"/>
+          <GroupHeader>1</GroupHeader>
+          <Hotkeys>
+            <Hotkey>
+              <Action>Set Value</Action>
+              <Keys>
+                <Key>18</Key>
+                <Key>83</Key>
+              </Keys>
+              <Value>999999</Value>
+              <ID>0</ID>
+            </Hotkey>
+          </Hotkeys>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>829</ID>
+              <Description>"Player Attack 1"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[player]+48</Address>
+              <Offsets>
+                <Offset>28</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>831</ID>
+              <Description>"Player Attack 2"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[player]+48</Address>
+              <Offsets>
+                <Offset>30</Offset>
+              </Offsets>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>834</ID>
+      <Description>"Resources"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+aobscanmodule(saveData,GameAssembly.dll,8B??????????5FC3??????????????????????????4889??????57488B??????488B????5FC3??????????????????????????????4889??????57488B??????488B????5FC3??????????????????????????????4889??????57488B??????488B??????????5FC3????????????????????????4889??????57488B??????488B????5FC3??????????????????????????????4889??????57488B??????8B????5FC34889??????57488B??????8B????5F)
+alloc(newmem,$1000,saveData)
+registersymbol(pSave)
+label(code return pSave)
+newmem:
+mov [pSave],rax
+
+code:
+  mov eax,[rax+00000090]
+  jmp return
+
+pSave:
+dw
+
+saveData:
+  jmp newmem
+  nop
+return:
+registersymbol(saveData)
+
+[DISABLE]
+
+saveData:
+  db 8B 80 90 00 00 00
+
+unregistersymbol(*)
+dealloc(8)
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>835</ID>
+          <Description>"Cash"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[pSave]+90</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>836</ID>
+          <Description>"Chips"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[pSave]+94</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>842</ID>
+          <Description>"Player EXP"</Description>
+          <VariableType>4 Bytes</VariableType>
+          <Address>[pSave]+AC</Address>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author:  Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Zoeti.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>772</ID>
+      <Description>"✔ Table Version: 1.0"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Discord "</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+
+</CheatTable>

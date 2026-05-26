@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>44</ID>
+      <Description>"→ Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Shape of Dreams.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Shape of Dreams Demo | Table v1.1 | Game Build 18128977";
+if not((MainForm.Caption):match("Shape of Dreams")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>66</ID>
+          <Description>"→ Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>792</ID>
+              <Description>"Grab Hero Data"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,Hero:FrameUpdate+17)
+define(bytes,48 8B F1 48 8D 6D 00)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,Hero:FrameUpdate+17)
+registersymbol(hero)
+label(code return hero)
+
+newmem:
+mov [hero],rcx
+
+code:
+  mov rsi,rcx
+  lea rbp,[rbp+00]
+  jmp return
+
+hero:
+dq 0
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>793</ID>
+                  <Description>"Experience"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[hero]+338</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>794</ID>
+                  <Description>"Current Shield"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>1F4</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>795</ID>
+                  <Description>"Health"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>1E4</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>796</ID>
+                      <Description>"Max Health"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Float</VariableType>
+                      <Address>[hero]+158</Address>
+                      <Offsets>
+                        <Offset>200</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>797</ID>
+                  <Description>"Mana"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>1E8</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>798</ID>
+                      <Description>"Max Mana"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Float</VariableType>
+                      <Address>[hero]+158</Address>
+                      <Offsets>
+                        <Offset>204</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>799</ID>
+                  <Description>"Special"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>16C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>800</ID>
+                  <Description>"Attack Damage"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>1F8</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>801</ID>
+                  <Description>"Attack Speed"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>210</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>802</ID>
+                  <Description>"Critical Hit Chance"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>218</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>803</ID>
+                  <Description>"Critical Hit Amplifier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>214</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>804</ID>
+                  <Description>"Set Movement Speed"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>218</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>805</ID>
+                  <Description>"Tenacity"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>21C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>806</ID>
+                  <Description>"Ability Power"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>1FC</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>807</ID>
+                  <Description>"Ability Haste (Cooldown Reduction)"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>220</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>808</ID>
+                  <Description>"Total Slow"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>240</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>809</ID>
+                  <Description>"Total Speed"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>244</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>810</ID>
+                  <Description>"Total Haste"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>248</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>811</ID>
+                  <Description>"Total Cripple"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>24C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>812</ID>
+                  <Description>"Total Armor"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>250</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>813</ID>
+                  <Description>"Dark Effect Amplifier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>234</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>814</ID>
+                      <Description>"Dark Stack"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>[hero]+158</Address>
+                      <Offsets>
+                        <Offset>268</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>815</ID>
+                  <Description>"Light Effect Amplifier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>230</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>816</ID>
+                      <Description>"Light Stack"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>[hero]+158</Address>
+                      <Offsets>
+                        <Offset>264</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>817</ID>
+                  <Description>"Cold Effect Amplifier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>22C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>818</ID>
+                  <Description>"Fire Effect Amplifier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[hero]+158</Address>
+                  <Offsets>
+                    <Offset>228</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>819</ID>
+                      <Description>"Fire Stack"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>[hero]+158</Address>
+                      <Offsets>
+                        <Offset>260</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>783</ID>
+              <Description>"Grab Stardust Data"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+
+aobscanregion(constellationstate,UI_PlayerStardust:GetValue,UI_PlayerStardust:GetValue+c3,48 63 40 1C F3 0F 2A C0)
+alloc(newmem,$1000,constellationstate)
+registersymbol(sdreal)
+label(code return sdreal)
+
+newmem:
+mov [sdreal],rax
+
+code:
+  movsxd  rax,dword ptr [rax+1C]
+  cvtsi2ss xmm0,eax
+  jmp return
+
+sdreal:
+dq 0
+
+constellationstate:
+  jmp newmem
+  nop 3
+return:
+registersymbol(constellationstate)
+
+[DISABLE]
+
+constellationstate:
+  db 48 63 40 1C F3 0F 2A C0
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>784</ID>
+                  <Description>"Set Stardust"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[sdreal]+1C</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>785</ID>
+              <Description>"Enable Dream Dust Drop Modifier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+//Send@FearlessRevolution|Sintrix
+
+aobscanregion(dreamdust,Pickup_DreamDust:OnPickup,Pickup_DreamDust:OnPickup+46,48 8B F9 48 89 55 B8 48 C7 45 C8)
+alloc(newmem,$1000,dreamdust)
+registersymbol(dpa)
+label(code return dpa)
+
+newmem:
+movss xmm15,[dpa]
+movss [rcx+240],xmm15
+
+code:
+  mov rdi,rcx
+  mov [rbp-48],rdx
+  jmp return
+
+dpa:
+dd #200
+
+dreamdust:
+  jmp newmem
+  nop 2
+return:
+registersymbol(dreamdust)
+
+[DISABLE]
+
+dreamdust:
+  db 48 8B F9 48 89 55 B8
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>776</ID>
+                  <Description>"Set Dream Dust Amount"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>dpa</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>765</ID>
+              <Description>"Enable Gold Drop Modifier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+//Send@FearlessRevolution|Sintrix
+
+aobscanregion(gold,Pickup_BaseGoldOrb:OnPickup,Pickup_BaseGoldOrb:OnPickup+70,48 8B F9 48 89 55 A8 48 C7 45 C0 00 00 00 00 48 8B CF 48)
+alloc(newmem,$1000,gold)
+registersymbol(gpa)
+label(code return gpa)
+
+newmem:
+movss xmm15,[gpa]
+movss [rcx+240],xmm15
+
+code:
+  mov rdi,rcx
+  mov [rbp-58],rdx
+  jmp return
+
+gpa:
+dd #200
+
+gold:
+  jmp newmem
+  nop 2
+return:
+registersymbol(gold)
+
+[DISABLE]
+
+gold:
+  db 48 8B F9 48 89 55 A8
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>775</ID>
+                  <Description>"Set Gold Amount"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>gpa</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>771</ID>
+              <Description>"Enable Experience Drop Modifier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+
+aobscanregion(experience_pickup,Pickup_BaseExpOrb:OnPickup+f,Pickup_BaseExpOrb:OnPickup+7c,* * * 41 FF D3 F3 0F 10 87 38 02 00 00)
+alloc(newmem,$1000,experience_pickup)
+registersymbol(xpamount)
+label(code return xpamount)
+
+newmem:
+
+code:
+  movss xmm0,[xpamount]//[rdi+00000230]
+  jmp return
+
+xpamount:
+dd (float)200
+
+experience_pickup+06:
+  jmp newmem
+  nop 3
+return:
+registersymbol(experience_pickup)
+
+[DISABLE]
+
+experience_pickup+06:
+  db F3 0F 10 87 38 02 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>772</ID>
+                  <Description>"Set Experience Amount"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>xpamount</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author: Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Shape of Dreams.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 18128977 [Demo]"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>763</ID>
+      <Description>"✔ Verify Game Build"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://steamdb.info/app/2992820/patchnotes/")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+
+</CheatTable>

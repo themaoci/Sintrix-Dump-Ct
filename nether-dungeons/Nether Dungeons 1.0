@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>452</ID>
+      <Description>"Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Windows64.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "𝙽𝚎𝚝𝚑𝚎𝚛 𝙳𝚞𝚗𝚐𝚎𝚘𝚗𝚜 𝟷.𝟶 - 𝚂𝚒𝚗𝚝𝚛𝚒𝚡";
+if not((MainForm.Caption):match("Nether Dungeons")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('𝙽𝚎𝚝𝚑𝚎𝚛 𝙳𝚞𝚗𝚐𝚎𝚘𝚗𝚜 | 𝙱𝚞𝚒𝚕𝚍 𝟷𝟼𝟺𝟺𝟻𝟷𝟾') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = '𝙽𝚎𝚝𝚑𝚎𝚛 𝙳𝚞𝚗𝚐𝚎𝚘𝚗𝚜 | 𝙱𝚞𝚒𝚕𝚍 𝟷𝟼𝟺𝟺𝟻𝟷𝟾𝟶'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+getMainForm().Panel4.Visible = true;
+
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>14</ID>
+          <Description>"Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>480</ID>
+              <Description>"Disable Enemy Attacks"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+EnemyAI:Attack:
+db C3
+
+[DISABLE]
+EnemyAI:Attack:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>489</ID>
+              <Description>"Disable Energy/Mana Use"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+PlayerManaSystem:UseMana:
+db C3
+
+[DISABLE]
+PlayerManaSystem:UseMana:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>481</ID>
+              <Description>"Enable Invulnerability"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,Player:CheckPlayerRunning+c)
+define(bytes,48 8B F1 C6 86 E0 00 00 00 01)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Player:CheckPlayerRunning+c)
+registersymbol(playerptr)
+label(code return playerptr)
+
+newmem:
+mov [playerptr],rcx
+
+code:
+  mov rsi,rcx
+  mov byte ptr [rsi+000000E0],01
+  jmp return
+
+playerptr:
+dq 0
+
+address:
+  jmp newmem
+  nop 5
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>469</ID>
+                  <Description>"Toggle Invulnerability"</Description>
+                  <DropDownList ReadOnly="1" DescriptionOnly="1" DisplayValueAsItem="1">0:Off
+1:On
+</DropDownList>
+                  <VariableType>Byte</VariableType>
+                  <Address>[playerptr]+50</Address>
+                  <Offsets>
+                    <Offset>88</Offset>
+                  </Offsets>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>491</ID>
+              <Description>"Super Damage"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,Player:CheckPlayerRunning+16)
+define(bytes,48 8B CE 48 8D 64 24 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Player:CheckPlayerRunning+16)
+label(code return)
+
+newmem:
+push r10
+mov r10,[dmgmod]
+push rcx
+mov rcx,[rcx+28]
+mov [rcx+90],r10
+mov [rcx+94],r10
+
+code:
+  pop rcx
+  pop r10
+  mov rcx,rsi
+  lea rsp,[rsp+00]
+  jmp return
+
+dmgmod:
+dd (float)99999
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>490</ID>
+              <Description>"Rapid Fire"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,GunBehaviour:DistanceShoot+26)
+define(bytes,F3 0F 10 86 98 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,GunBehaviour:DistanceShoot+26)
+label(code return)
+
+newmem:
+
+code:
+  movss xmm0,[rspd]
+  jmp return
+
+rspd:
+dd (float)10
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>484</ID>
+              <Description>"Grab Currency Data (Enable At Main Menu)"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,PlayerData:SetCharacter+18)
+define(bytes,48 8B F9 48 8B F2)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,PlayerData:SetCharacter+18)
+registersymbol(currency)
+label(code return currency)
+
+newmem:
+mov [currency],rcx
+
+code:
+  mov rdi,rcx
+  mov rsi,rdx
+  jmp return
+
+currency:
+dq 0
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>485</ID>
+                  <Description>"Silver Coins"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[currency]+38</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>486</ID>
+                  <Description>"Gold Coins"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[currency]+3C</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>487</ID>
+                  <Description>"Premium Coins"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[currency]+40</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>488</ID>
+                  <Description>"📐 Change Value -&gt; Freeze Value -&gt; Exit To Main Menu -&gt; Start Game"</Description>
+                  <GroupHeader>1</GroupHeader>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author: Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Windows64.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 16445180"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>457</ID>
+      <Description>"✔ Verify Game Build"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://steamdb.info/app/3096270/patchnotes/")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Join Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

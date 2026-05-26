@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>769</ID>
+      <Description>"→ Initialize Mono (Required)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>105504</ID>
+          <Description>"→ Store Data (Hover Open/Closed Sign)"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>define(address,StoreStatus:get_m_IsOpen+27)
+define(bytes,0F B6 80 D0 00 00 00)
+
+[ENABLE]
+//Send@FearlessRevolution|Sintrix
+assert(address,bytes)
+alloc(newmem,$1000,StoreStatus:get_m_IsOpen+27)
+registersymbol(storeprogress)
+label(code return storeprogress)
+
+newmem:
+mov [storeprogress],rax
+
+code:
+  movzx eax,byte ptr [rax+000000D0]
+  jmp return
+
+storeprogress:
+dw
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+  unregistersymbol(*)
+  dealloc(*)
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>105583</ID>
+              <Description>"Money"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[storeprogress]+A0</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105584</ID>
+              <Description>"CurrentTime"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[storeprogress]+A4</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105585</ID>
+              <Description>"CurrentDay"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+A8</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105586</ID>
+              <Description>"MysteryBox"</Description>
+              <VariableType>Byte</VariableType>
+              <Address>[storeprogress]+B0</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105587</ID>
+              <Description>"Cleaned Garbage Count"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+B4</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105588</ID>
+              <Description>"Cleaned Dirt Count"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+B8</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105589</ID>
+              <Description>"CleanedGlassCount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+BC</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105590</ID>
+              <Description>"Completed Checkout Count"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+C0</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105591</ID>
+              <Description>"Current Store Points"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+C4</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105592</ID>
+              <Description>"Current Store Level"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+C8</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105593</ID>
+              <Description>"Store Upgrade Level"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[storeprogress]+CC</Address>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>105490</ID>
+          <Description>"→ Movement Modifiers"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>define(address,FirstPersonController:Update)
+define(bytes,55 48 8B EC 48 83 EC 30)
+//Send@FearlessRevolution
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,FirstPersonController:Update)
+registersymbol(pController)
+label(code return pController)
+
+newmem:
+mov [pController],rcx
+
+code:
+  push rbp
+  mov rbp,rsp
+  sub rsp,30
+  jmp return
+
+pController:
+dw
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>105491</ID>
+              <Description>"MoveSpeed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pController]+38</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105492</ID>
+              <Description>"SprintSpeed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pController]+3C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105495</ID>
+              <Description>"JumpHeight"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pController]+48</Address>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>105503</ID>
+          <Description>"All Customers Satisified"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution
+define(address,Customer:ManualUpdate)
+define(bytes,55 48 8B EC 48 83 EC 30)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Customer:ManualUpdate)
+
+label(code)
+label(return)
+
+newmem:
+mov [rcx+DF],1
+mov [rcx+D4],0
+//Send@FearlessRevolution
+code:
+  push rbp
+  mov rbp,rsp
+  sub rsp,30
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+//Send@FearlessRevolution
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>105496</ID>
+          <Description>"Disable Shoplifting"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+Customer:SetShoplifter:
+db C3
+Shoplifter:set_Customer:
+db C3
+Shoplifter:Update:
+db C3
+//Send@FearlessRevolution
+[DISABLE]
+Shoplifter:set_Customer:
+db 55
+Shoplifter:Update:
+db 55
+Customer:SetShoplifter:
+db 55
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>105502</ID>
+          <Description>"Easy Store Levels"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+aobscanregion(levelReq,StoreLevelManager:get_NextLevelRequirement+5b,StoreLevelManager:get_NextLevelRequirement+a6,48 63 40 10 48 8B 75 E8)
+alloc(newmem,$1000,levelReq)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov [rax+10],#1
+  movsxd  rax,dword ptr [rax+10]
+  mov rsi,[rbp-18]
+  jmp return
+
+levelReq:
+  jmp newmem
+  nop 3
+return:
+registersymbol(levelReq)
+
+[DISABLE]
+
+levelReq:
+  db 48 63 40 10 48 8B 75 E8
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105395</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105396</ID>
+      <Description>"💥 Author: Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105397</ID>
+      <Description>"Game Process: Supermarket Simulator.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105393</ID>
+      <Description>"Game Build: Patch v0.8.1 (https://steamdb.info/app/2670630/patchnotes/)"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105399</ID>
+      <Description>"⚡Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105400</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+
+</CheatTable>

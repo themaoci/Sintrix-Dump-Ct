@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>452</ID>
+      <Description>"→ Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'NineSols.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+--Set Window Title
+local title = "Nine Sols 0.1 (Game Build: 16898965) - Sintrix";
+if not((MainForm.Caption):match("Nine Sols")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>769</ID>
+          <Description>"→ Initialize Mono (Required)"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>105401</ID>
+              <Description>"God Mode"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+
+aobscanregion(health_set,Health:set_currentValue,Health:set_currentValue+4c,F3 0F 11 AE 94 00 00 00 48 8B)
+alloc(newmem,$1000,health_set)
+label(code return)
+newmem:
+
+code:
+  movss xmm5,[newhp1]
+  movss [rsi+00000094],xmm5
+  jmp return
+
+newhp1:
+dd (float)120
+
+health_set:
+  jmp newmem
+  nop 3
+return:
+registersymbol(health_set)
+
+[DISABLE]
+
+health_set:
+  db F3 0F 11 AE 94 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+//F3??????????????F3??????????????F3??????F2??????488B????488D????5DC300??00??00
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105442</ID>
+              <Description>"Easy Kills"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,PostureSystem:get_FullPostureValue+cb)
+define(bytes,F3 0F 10 86 9C 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,PostureSystem:get_FullPostureValue+cb)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm0,[new] //[rsi+0000009C]
+  jmp return
+
+new:
+dd (float)1
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105451</ID>
+              <Description>"No Attack Cooldown"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>define(address,PlayerAttackState:OnStateExit+123)
+define(bytes,F3 0F 11 A8 BC 06 00 00)
+
+[ENABLE]
+
+//Send@FearlessRevolution|Sintrix
+
+
+assert(address,bytes)
+alloc(newmem,$1000,PlayerAttackState:OnStateExit+123)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm5,[new]
+  movss [rax+000006BC],xmm5
+  jmp return
+
+new:
+dd (float)-0.0003807349131
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105435</ID>
+              <Description>"Increased Grapple Hook Speed"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,PlayerGrabHookState:StartFly+2d)
+define(bytes,F3 0F 10 80 F8 02 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,PlayerGrabHookState:StartFly+2d)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm0,[newfly] //playerscriptableobject::grabbedflyingspeed
+  jmp return
+
+newfly:
+dd (float)9500
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105431</ID>
+              <Description>"No Grapple Hook Cooldown"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address2,PlayerGrabHookState:OnStateExit+17a)
+define(bytes2,F3 0F 11 A8 C8 06 00 00)
+
+[ENABLE]
+
+assert(address2,bytes2)
+alloc(newmem2,$1000,PlayerGrabHookState:OnStateExit+17a)
+
+label(code2)
+label(return2)
+
+newmem2:
+
+code2:
+  movss xmm5,[newhookcd2]
+  movss [rax+000006C8],xmm5
+  jmp return2
+
+newhookcd2:
+dd (float)-0.001561584882
+
+address2:
+  jmp newmem2
+  nop 3
+return2:
+
+
+[DISABLE]
+
+
+address2:
+  db bytes2
+
+
+dealloc(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105432</ID>
+              <Description>"No Dodge Cooldown"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,PlayerRollState:OnStateEnter+37a)
+define(bytes,F3 0F 11 A8 9C 06 00 00)
+
+define(address2,PlayerRollState:OnStateEnter+30c)
+define(bytes2,F3 0F 11 A8 9C 06 00 00)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,PlayerRollState:OnStateEnter+37a)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  xorps xmm5,xmm5
+  movss [rax+0000069C],xmm5
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+assert(address2,bytes2)
+alloc(newmem2,$1000,PlayerRollState:OnStateEnter+30c)
+
+label(code2)
+label(return2)
+
+newmem2:
+
+code2:
+  xorps xmm5,xmm5
+  movss [rax+0000069C],xmm5
+  jmp return2
+
+address2:
+  jmp newmem2
+  nop 3
+return2:
+
+[DISABLE]
+
+address:
+  db bytes
+
+address2:
+  db bytes2
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105433</ID>
+              <Description>"Infinite Jumps"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>define(address,Player:MechanicalJump+e3)
+define(bytes,F3 0F 11 AE AC 06 00 00)
+
+[ENABLE]
+
+//Send@FearlessRevolution|Sintrix
+
+
+assert(address,bytes)
+alloc(newmem,$1000,Player:MechanicalJump+e3)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm5,[new]
+  movss [rsi+000006AC],xmm5
+  jmp return
+
+new:
+dd (float)1
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105445</ID>
+              <Description>"Infinite Medicine Pipe"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix|FearlessRevolution
+define(address,PotionContainer:ConsumeAndGetHealAmount+114)
+define(bytes,F3 0F 11 6E 4C)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,PotionContainer:ConsumeAndGetHealAmount+114)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm5,[new]
+  movss [rsi+4C],xmm5
+  jmp return
+
+new:
+dd (float)2
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105455</ID>
+              <Description>"Infinite Energy/Qi"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix|FearlessRevolution
+[ENABLE]
+PlayerEnergy:Consume:
+db C3
+PlayerEnergy:Decrease:
+db C3
+
+[DISABLE]
+PlayerEnergy:Consume:
+db 55
+PlayerEnergy:Consume:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105453</ID>
+              <Description>"Free Skills"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,SkillCore:get_IsAcquired+c)
+define(bytes,48 8B F1 48 8B 4E 28)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,SkillCore:get_IsAcquired+c)
+
+label(code)
+label(return)
+
+newmem:
+push rcx
+mov rcx,[rcx+28]
+mov [rcx+190],#0
+
+code:
+  pop rcx
+  mov rsi,rcx
+  mov rcx,[rsi+28]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105456</ID>
+              <Description>"Movement Speed Modifiers (Jump To Populate)"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+
+aobscanregion(movementinfo,Player:VariableJumpCheck,Player:VariableJumpCheck+2dd,F3 0F 10 80 9C 01 00 00)
+alloc(newmem,$1000,movementinfo)
+registersymbol(pso)
+label(code return pso)
+
+newmem:
+mov [pso],rax
+
+code:
+  movss xmm0,[rax+0000019C]
+  jmp return
+
+pso:
+dq 0
+
+movementinfo:
+  jmp newmem
+  nop 3
+return:
+registersymbol(movementinfo)
+
+[DISABLE]
+
+movementinfo:
+  db F3 0F 10 80 9C 01 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>105438</ID>
+                  <Description>"Current Run Acceleration"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[pso]+28</Address>
+                  <Offsets>
+                    <Offset>44</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>105439</ID>
+                      <Description>"Max Run Acceleration"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>[pso]+20</Address>
+                      <Offsets>
+                        <Offset>44</Offset>
+                        <Offset>18</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105447</ID>
+              <Description>"Enable Money Multiplier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>define(address,DropMoney:AbsorbedByPlayerImplementation+2f)
+define(bytes,48 63 56 5C 4C 63 46 58)
+
+[ENABLE]
+
+//Send@FearlessRevolution|Sintrix
+
+assert(address,bytes)
+alloc(newmem,$1000,DropMoney:AbsorbedByPlayerImplementation+2f)
+registersymbol(dmv)
+label(code return dmv)
+
+newmem:
+
+code:
+  movsxd  rdx,dword ptr [rsi+5C]
+  imul rdx,[dmv]
+  movsxd  r8,dword ptr [rsi+58]
+  jmp return
+
+dmv:
+dd #500
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>105454</ID>
+                  <Description>"Set Money Gained Multiplier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>dmv</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>105402</ID>
+              <Description>"Grab Player Data (Jump To Populate)"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+
+aobscanregion(playerdata,Player:GroundJump,Player:GroundJump+70,48 8B F1 C6 86 E3 07 00 00 00)
+alloc(newmem,$1000,playerdata)
+registersymbol(player)
+label(code return player)
+
+newmem:
+mov [player],rcx
+
+code:
+  mov rsi,rcx
+  mov byte ptr [rsi+000007E3],00
+  jmp return
+
+player:
+dq 0
+
+playerdata:
+  jmp newmem
+  nop 5
+return:
+registersymbol(playerdata)
+
+[DISABLE]
+
+player:
+  db 48 8B F1 C6 86 E3 07 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>105406</ID>
+                  <Description>"Current Health"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[player]+470</Address>
+                  <Offsets>
+                    <Offset>94</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>105405</ID>
+                      <Description>"Max Health"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>[player]+470</Address>
+                      <Offsets>
+                        <Offset>44</Offset>
+                        <Offset>20</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>105419</ID>
+                  <Description>"Medicine Pipe Charges"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[player]+280</Address>
+                  <Offsets>
+                    <Offset>4C</Offset>
+                    <Offset>28</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>105412</ID>
+                  <Description>"Money Drop Rate"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[player]+218</Address>
+                  <Offsets>
+                    <Offset>44</Offset>
+                    <Offset>E8</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>105409</ID>
+                  <Description>"Experience Gain Rate"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[player]+218</Address>
+                  <Offsets>
+                    <Offset>44</Offset>
+                    <Offset>18</Offset>
+                    <Offset>138</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>105410</ID>
+                  <Description>"Defense"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>[player]+218</Address>
+                  <Offsets>
+                    <Offset>44</Offset>
+                    <Offset>18</Offset>
+                    <Offset>150</Offset>
+                  </Offsets>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105395</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105396</ID>
+      <Description>"💥 Author: Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105397</ID>
+      <Description>"Game Process: NineSols.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105393</ID>
+      <Description>"Game Build: 16898965 (https://steamdb.info/app/1809540/patchnotes/)"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105399</ID>
+      <Description>"⚡Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>105400</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

@@ -1,0 +1,1212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1337142587</ID>
+      <Description>"Area51 | 2026"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$lua}
+if syntaxcheck then return end
+
+---------------------------------------------------------------------------
+local imageUrl='https://imgur.com/OumrUJg.jpg'
+local game='Area51.exe'
+local title='Area51 | 2026'
+local footer='Area51 | 2026'
+local creator='Bytrl'
+local isMono=true
+local monoAddress='EnemyController:Update'
+---------------------------------------------------------------------------
+
+[ENABLE]
+
+function resetClick(memrec) synchronize(createTimer,60,memrec.setActive,false) end
+local function changeMemRec(oldDesc, newDesc) local al = getAddressList() local rec = al.getMemoryRecordByDescription(oldDesc) if rec then rec.Description = newDesc return true else return false end end
+local function iav(targetAddress,callback) monoChkTmr=createTimer() monoChkTmr.Interval=1000 monoChkTmr.onTimer=function() local address=getAddressSafe(targetAddress) if address then callback() monoChkTmr.destroy() monoChkTmr=nil if monoChkTmr then else end else end end end
+local function ald(description) local al=getAddressList() local rec=al.getMemoryRecordByDescription(description) if rec then return rec end rec=al.createMemoryRecord() rec.Description=description rec.IsGroupHeader=true rec.Options="" rec.Type=vtCustom rec.DontSave=false rec.Active=false return rec end
+local function setupGlobalMemrecColorizer() local al = getAddressList() if not al then return end local originalColors = {} local cycleSpeed = 0.01 local function cycleColor(mr, elapsedTime) local r = math.floor(128 + 127 * math.sin(elapsedTime)) local g = math.floor(128 + 127 * math.sin(elapsedTime + 2)) local b = math.floor(128 + 127 * math.sin(elapsedTime + 4)) local color = (r &lt;&lt; 16) + (g &lt;&lt; 8) + b mr.Color = color mr.DescriptionColor = color end local function applyColor(mr) if mr.Active then return true else if originalColors[mr.ID] then mr.Color = originalColors[mr.ID] mr.DescriptionColor = originalColors[mr.ID] end end end local function hookRecord(mr) if not mr then return end mr.OnActivate = function(memrec, before, currentstate) if before then return true end originalColors[memrec.ID] = memrec.Color or 0x00000000 memrec.Color = 0x0000FF00 memrec.DescriptionColor = 0x0000FF00 return true end mr.OnDeactivate = function(memrec, before, currentstate) if before then return true end memrec.Color = originalColors[memrec.ID] or 0x00000000 memrec.DescriptionColor = originalColors[memrec.ID] or 0x00000000 return true end applyColor(mr) local count = mr.Count or 0 for i = 0, count - 1 do hookRecord(mr.Child[i]) end end local count = al.Count or 0 for i = 0, count - 1 do hookRecord(al[i]) end local elapsedTime = 0 local function colorCyclingTimer() elapsedTime = elapsedTime + cycleSpeed for i = 0, count - 1 do local mr = al[i] if mr.Active then cycleColor(mr, elapsedTime) end end end local colorTimer = createTimer(nil, false) colorTimer.Interval = 60 colorTimer.OnTimer = colorCyclingTimer colorTimer.Enabled = true end
+local function mono_call(classname, funcname, args) local domain = '' args = args or {} local method = mono_findMethod(domain, classname, funcname) if not method then print("mono_call: Unable to find method " .. classname .. "." .. funcname) return nil end local function tryInvoke(instance) instance = instance or 0 local ok, res = pcall(mono_invoke_method, domain, method, instance, args) if ok then return true, res end return false, res end local ok, res = tryInvoke(0) if ok then return res end local cid = mono_findClass(domain, classname) if not cid then print("mono_call: Class not found: " .. classname) return nil end local instances = mono_class_findInstancesOfClassListOnly(cid) if not instances or #instances == 0 then print("mono_call: No instances found for class: " .. classname) return nil end for _, inst in ipairs(instances) do ok, res = tryInvoke(inst) if ok then return res end end print("mono_call: Invocation failed on all instances of " .. classname) return nil end
+local function getImageFromUrl(url) local http = getInternet() if not http then print("Error: getInternet() failed") return nil end local data = http.getURL(url) http.destroy() if (not data) or (#data == 0) then print("Error: Failed to download:", url) return nil end local ms = createStringStream(data) ms.Position = 0 local pic = createPicture() local ok = pcall(function() pic.LoadFromStream(ms) end) ms.destroy() if not ok then print("Error: Could not load image:", url) return nil end return pic end
+local function startTable(process, title, footer, creatorName, mono) local procHandle if mono then procHandle = mono_initialize(openProcess(process)) LaunchMonoDataCollector(procHandle) else procHandle = openProcess(process) end if not (MainForm.Caption:match(title)) then MainForm.Caption = title .. ' ~ ' .. MainForm.Caption end AddressList.List.Font.Style = 'fsBold' if not MainForm.lblSigned.Caption:match(footer) then local Main = MainForm.lblSigned local MadeBy = createPanel(Main.Parent) MadeBy.AutoSize = true MadeBy.Anchors = '[akTop,akRight,akLeft]' MadeBy.AnchorSideTop.Control = MadeBy.Parent MadeBy.AnchorSideTop.Side = asrCenter MadeBy.AnchorSideRight.Control = MainForm.CommentButton MadeBy.AnchorSideRight.Side = asrLeft MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton MadeBy.AnchorSideLeft.Side = asrRight Main.Parent = MadeBy Main.Visible = true Main.Caption = footer Main.Font.Size = 10 Main.Font.Style = '[fsBold]' Main.Font.Quality = 'fqCleartypeNatural' Main.AnchorSideTop.Control = MadeBy Main.AnchorSideTop.Side = asrCenter Main.AnchorSideLeft.Control = MadeBy Main.AnchorSideLeft.Side = asrCenter local creatorLabel = createLabel(MadeBy) creatorLabel.Caption = "Made by: " .. creatorName creatorLabel.Font.Size = 10 creatorLabel.Font.Style = '[fsBold]' creatorLabel.Font.Quality = 'fqCleartypeNatural' creatorLabel.Anchors = '[akTop, akLeft]' creatorLabel.AnchorSideTop.Control = MadeBy creatorLabel.AnchorSideTop.Side = asrCenter creatorLabel.AnchorSideLeft.Control = MadeBy creatorLabel.AnchorSideLeft.Side = asrLeft local discordButton = createButton(MadeBy) discordButton.Caption = "Discord" discordButton.Font.Size = 10 discordButton.Font.Style = '[fsBold]' discordButton.Font.Quality = 'fqCleartypeNatural' discordButton.Anchors = '[akTop, akRight]' discordButton.AnchorSideTop.Control = MadeBy discordButton.AnchorSideTop.Side = asrCenter discordButton.AnchorSideRight.Control = MadeBy discordButton.AnchorSideRight.Side = asrRight discordButton.Width = 150 discordButton.BorderStyle = bsNone discordButton.OnClick = function() ShellExecute('https://discord.gg/NTFcdAUWxb') end end addCompactMenu() cycleFullCompact(nil, true) end
+local function setAddressListPicture(picture, opacity, addressListFontColour) if picture == nil then error('Invalid picture to assign to the address list.') return end if opacity &lt;= 0 or opacity &gt;= 255 then opacity = 255 end image = image or createImage(MainForm.Panel1) image.Left = 0 image.Top = 0 image.Align = 'alClient' image.AutoSize = true image.Stretch = true image.Picture.Assign(getImageFromUrl(picture)) image.sendToBack() AddressList.setLayeredAttributes(0xFFFFFF, opacity, 0x2) MainForm.Panel1.setLayeredAttributes(0xFFFFFFF, 255, 0x2) AddressList.List.Font.Color = addressListFontColour or 0xFFFFF end
+local function cycleFullCompact(sender,force) local state = not(compactmenuitem.Caption == 'Compact View Mode') if force~=nil then state = not force end compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode' getMainForm().Splitter1.Visible = state getMainForm().Panel5.Visible = state end;
+local function addCompactMenu() if compactmenualreadyexists then return end local parent = getMainForm().Menu.Items compactmenuitem = createMenuItem(parent) parent.add(compactmenuitem) compactmenuitem.Caption = 'Compact View Mode' compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes' end;
+setAddressListPicture(imageUrl,210,0x0000FF) startTable(game,title,footer,creator,isMono) MainForm.Width=700 MainForm.Height=600
+
+local function asmCode()
+
+  autoAssemble([[
+  define(Level_UpdateHud_20,Level:UpdateHud+20)
+  alloc(newmemLevel_UpdateHud_20,$100,Level_UpdateHud_20)
+  alloc(xp,8,Level_UpdateHud_20)
+  label(codeLevel_UpdateHud_20 returnLevel_UpdateHud_20)
+  newmemLevel_UpdateHud_20:
+  mov [xp],rsi
+  codeLevel_UpdateHud_20:
+  movss xmm0,[rsi+54]
+  jmp returnLevel_UpdateHud_20
+  Level_UpdateHud_20:
+  jmp newmemLevel_UpdateHud_20
+  returnLevel_UpdateHud_20:
+  registersymbol(Level_UpdateHud_20 xp)]])
+
+  autoAssemble([[
+  define(PlayerMovement_Update_a3, PlayerMovement:Update+a3)
+  alloc(newmemPlayerMovement_Update_a3,$100,PlayerMovement_Update_a3)
+  alloc(pMvmt,8,PlayerMovement_Update_a3)
+  label(codePlayerMovement_Update_a3 returnPlayerMovement_Update_a3)
+  newmemPlayerMovement_Update_a3:
+  mov [pMvmt],rax
+  codePlayerMovement_Update_a3:
+  movzx eax,byte ptr [rax+70]
+  test eax,eax
+  jmp returnPlayerMovement_Update_a3
+  PlayerMovement_Update_a3:
+  jmp newmemPlayerMovement_Update_a3
+  nop 1
+  returnPlayerMovement_Update_a3:
+  registersymbol(PlayerMovement_Update_a3 pMvmt)]])
+
+  autoAssemble([[
+  define(PlayerMovement_DoMove_523, PlayerMovement:DoMove+523)
+  alloc(newmemPlayerMovement_DoMove_523,$100,PlayerMovement_DoMove_523)
+  alloc(speed,8,PlayerMovement_DoMove_523)
+  label(codePlayerMovement_DoMove_523 returnPlayerMovement_DoMove_523)
+  newmemPlayerMovement_DoMove_523:
+  mov [speed],rsi
+  codePlayerMovement_DoMove_523:
+  movss xmm0,[rsi+70]
+  jmp returnPlayerMovement_DoMove_523
+  PlayerMovement_DoMove_523:
+  jmp newmemPlayerMovement_DoMove_523
+  returnPlayerMovement_DoMove_523:
+  registersymbol(PlayerMovement_DoMove_523 speed)]])
+
+
+  autoAssemble([[
+  define(Cam_LateUpdate_8b, Cam:LateUpdate+8b)
+  alloc(newmemCam_LateUpdate_8b,$100,Cam_LateUpdate_8b)
+  alloc(yaw,8,Cam_LateUpdate_8b)
+  label(codeCam_LateUpdate_8b returnCam_LateUpdate_8b)
+  newmemCam_LateUpdate_8b:
+  mov [yaw],rsi
+  codeCam_LateUpdate_8b:
+  movss [rsi+28],xmm5
+  jmp returnCam_LateUpdate_8b
+  Cam_LateUpdate_8b:
+  jmp newmemCam_LateUpdate_8b
+  returnCam_LateUpdate_8b:
+  registersymbol(Cam_LateUpdate_8b yaw)]])
+
+  autoAssemble([[
+  define(BtnValues_FillValues_1cb, BtnValues:FillValues+1cb)
+  alloc(newmemBtnValues_FillValues_1cb,$100,BtnValues_FillValues_1cb)
+  alloc(money,8,BtnValues_FillValues_1cb)
+  label(codeBtnValues_FillValues_1cb returnBtnValues_FillValues_1cb)
+  newmemBtnValues_FillValues_1cb:
+  mov [money],rax
+  codeBtnValues_FillValues_1cb:
+  movss xmm0,[rax+20]
+  jmp returnBtnValues_FillValues_1cb
+  BtnValues_FillValues_1cb:
+  jmp newmemBtnValues_FillValues_1cb
+  returnBtnValues_FillValues_1cb:
+  registersymbol(BtnValues_FillValues_1cb money)]])
+
+  autoAssemble([[
+  aobscanmodule(findpCords,UnityPlayer.dll,F2xxxxxxF2xxxxxxxxF2xxxxxxxxxx488Bxx66)
+  alloc(newmemfindpCords,$100,findpCords)
+  alloc(pCords,8,findpCords)
+  label(codefindpCords returnfindpCords)
+  newmemfindpCords:
+  mov [pCords],rax
+  codefindpCords:
+  movsd xmm6,[rax]
+  movsd xmm7,[rax+08]
+  jmp returnfindpCords
+  findpCords:
+  jmp newmemfindpCords
+  nop 4
+  returnfindpCords:
+  registersymbol(findpCords pCords)]])
+
+end
+
+if isMono==true then iav(monoAddress,asmCode) end --wait for mono
+
+Bytrl=createTimer() Bytrl.Interval=100 Bytrl.onTimer=function()
+
+  local level=getAddressSafe('[xp]+50')
+  if level and ald('Add 10 levels').Active==true then writeFloat(level,readFloat(level)+10) ald('Add 10 levels').Active=false end
+
+  local money=getAddressSafe('[money]+20')
+  if ald('Add $10000').Active==true then ald('Add $10000').Active=false
+    if money and readFloat(money)~=nil then writeFloat(money,readFloat(money)+10000) end
+  end
+
+  local speed=getAddressSafe('[speed]+70')
+  if speed and ald('Increase speed').Active==true then writeFloat(speed,20) else writeFloat(speed,7.5) end
+
+  local grav=getAddressSafe('[speed]+8C')
+  if grav and ald('Moon gravity').Active==true then writeFloat(grav,2) else writeFloat(grav,10) end
+
+  local hp=getAddressSafe('[pMvmt]+58')
+  if hp and ald('God mode').Active==true then writeFloat(hp,9999) else writeFloat(hp,100) end
+
+  local xp=getAddressSafe('[xp]+54')
+  if xp and ald('Fast levels').Active==true then writeFloat(xp,999999999) end
+
+end
+
+if ald('scripts').Active~=true then ald('scripts').Active=true end
+
+
+[DISABLE]
+
+autoAssemble([[
+Level_UpdateHud_20:
+db F3 0F 10 46 54
+unregistersymbol(Level_UpdateHud_20 xp)
+dealloc(newmemLevel_UpdateHud_20 xp)]])
+
+autoAssemble([[
+PlayerMovement_Update_a3:
+db 0F B6 40 70 85 C0
+unregistersymbol(PlayerMovement_Update_a3 pMvmt)
+dealloc(newmemPlayerMovement_Update_a3 pMvmt)]])
+
+autoAssemble([[
+PlayerMovement_DoMove_523:
+db F3 0F 10 46 70
+unregistersymbol(PlayerMovement_DoMove_523 speed)
+dealloc(newmemPlayerMovement_DoMove_523 speed)]])
+
+autoAssemble([[
+Cam_LateUpdate_8b:
+db F3 0F 11 6E 28
+unregistersymbol(Cam_LateUpdate_8b yaw)
+dealloc(newmemCam_LateUpdate_8b yaw)]])
+
+autoAssemble([[
+BtnValues_FillValues_1cb:
+db F3 0F 10 40 20
+unregistersymbol(BtnValues_FillValues_1cb money)
+dealloc(newmemBtnValues_FillValues_1cb money)]])
+
+autoAssemble([[
+findpCords:
+db F2 0F 10 30 F2 0F 10 78 08
+unregistersymbol(findpCords pCords)
+dealloc(newmemfindpCords pCords)]])
+
+
+if Bytrl then Bytrl.destroy() Bytrl=nil end
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>1337142593</ID>
+          <Description>"data"</Description>
+          <Options moHideChildren="1"/>
+          <Color>C0C0C0</Color>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>1337142585</ID>
+              <Description>"level"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <Color>C0C0C0</Color>
+              <VariableType>Float</VariableType>
+              <Address>xp</Address>
+              <Offsets>
+                <Offset>50</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142586</ID>
+              <Description>"xp"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <Color>C0C0C0</Color>
+              <VariableType>Float</VariableType>
+              <Address>xp</Address>
+              <Offsets>
+                <Offset>54</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142651</ID>
+              <Description>"player base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>0</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142688</ID>
+              <Description>"ent 1 base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>+1b0</Offset>
+              </Offsets>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142689</ID>
+                  <Description>"No description"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142690</ID>
+              <Description>"ent 2 base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>+1b0+90</Offset>
+              </Offsets>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142691</ID>
+                  <Description>"No description"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142692</ID>
+              <Description>"ent 3 base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>+1b0+90+90</Offset>
+              </Offsets>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142693</ID>
+                  <Description>"No description"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142694</ID>
+              <Description>"ent 4 base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>+1b0+90+90+90</Offset>
+              </Offsets>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142695</ID>
+                  <Description>"No description"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142696</ID>
+              <Description>"ent 5 base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>+1b0+90+90+90+90</Offset>
+              </Offsets>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142697</ID>
+                  <Description>"No description"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142698</ID>
+              <Description>"ent 6 base"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>+1b0+90+90+90+90+90</Offset>
+              </Offsets>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142699</ID>
+                  <Description>"No description"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142615</ID>
+              <Description>"hp"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>pMvmt</Address>
+              <Offsets>
+                <Offset>58</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142599</ID>
+              <Description>"startHp"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+5C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142600</ID>
+              <Description>"energy"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+60</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142601</ID>
+              <Description>"id"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[pMvmt]+64</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142602</ID>
+              <Description>"cooldown1"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+68</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142603</ID>
+              <Description>"cooldown2"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+6C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142604</ID>
+              <Description>"dead"</Description>
+              <VariableType>Byte</VariableType>
+              <Address>[pMvmt]+70</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142605</ID>
+              <Description>"powerupSpeedBoost"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+74</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142606</ID>
+              <Description>"powerupDamageBoost"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+78</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142607</ID>
+              <Description>"cd_speed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+7C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142608</ID>
+              <Description>"cd_damage"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+80</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142609</ID>
+              <Description>"cd_heal"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[pMvmt]+84</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142704</ID>
+              <Description>"velocity x"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>speed</Address>
+              <Offsets>
+                <Offset>60</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142723</ID>
+              <Description>"velocity z"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>speed</Address>
+              <Offsets>
+                <Offset>64</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142724</ID>
+              <Description>"velocity y"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>speed</Address>
+              <Offsets>
+                <Offset>68</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142706</ID>
+              <Description>"baseSpeed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+6C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142707</ID>
+              <Description>"speed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+70</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142708</ID>
+              <Description>"accel"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+74</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142709</ID>
+              <Description>"turnSpeed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+78</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142710</ID>
+              <Description>"turnSpeedLow"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+7C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142711</ID>
+              <Description>"turnSpeedHigh"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+80</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142712</ID>
+              <Description>"running"</Description>
+              <VariableType>Byte</VariableType>
+              <Address>[speed]+84</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142713</ID>
+              <Description>"runInput"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+88</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142714</ID>
+              <Description>"grav"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[speed]+8C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142715</ID>
+              <Description>"grounded"</Description>
+              <VariableType>Byte</VariableType>
+              <Address>[speed]+90</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142728</ID>
+              <Description>"heading (yaw)"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+28</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142729</ID>
+              <Description>"tilt (pitch)"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+2C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142730</ID>
+              <Description>"camDist"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+30</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142731</ID>
+              <Description>"camDistDefault"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+34</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142732</ID>
+              <Description>"playerHeight"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+38</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142733</ID>
+              <Description>"scroll"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+3C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142734</ID>
+              <Description>"camMin"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+40</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142735</ID>
+              <Description>"camMax"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+44</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142736</ID>
+              <Description>"camRight"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+48</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142737</ID>
+              <Description>"layerMask"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[yaw]+4C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142738</ID>
+              <Description>"hitDistance"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[yaw]+50</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142760</ID>
+              <Description>"x"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>pCords</Address>
+              <Offsets>
+                <Offset>4</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142761</ID>
+              <Description>"z"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>pCords</Address>
+              <Offsets>
+                <Offset>C</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142762</ID>
+              <Description>"y"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>Float</VariableType>
+              <Address>pCords</Address>
+              <Offsets>
+                <Offset>14</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142744</ID>
+              <Description>"money (must enter shop for this to become valid)"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[money]+20</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142626</ID>
+              <Description>"Find hit entity"</Description>
+              <Options moHideChildren="1"/>
+              <Color>408080</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+define(StatManager_Damage_37, StatManager:Damage+37)
+alloc(newmemStatManager_Damage_37,$100,StatManager_Damage_37)
+alloc(entity,8,StatManager_Damage_37)
+label(codeStatManager_Damage_37 returnStatManager_Damage_37)
+
+newmemStatManager_Damage_37:
+mov [entity],rsi
+
+codeStatManager_Damage_37:
+movss [rsi+58],xmm5
+jmp returnStatManager_Damage_37
+
+StatManager_Damage_37:
+jmp newmemStatManager_Damage_37
+returnStatManager_Damage_37:
+registersymbol(StatManager_Damage_37 entity)
+
+[DISABLE]
+
+StatManager_Damage_37:
+db F3 0F 11 6E 58
+unregistersymbol(StatManager_Damage_37 entity)
+dealloc(newmemStatManager_Damage_37 entity)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142627</ID>
+                  <Description>"entity base address"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>entity</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1337142628</ID>
+                  <Description>"health"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[entity]+58</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1337142594</ID>
+          <Description>"scripts"</Description>
+          <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+          <Color>408080</Color>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>1337142579</ID>
+              <Description>"Enemies dont attack"</Description>
+              <Color>408080</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{ Game   : Area51.exe
+  Version: 
+  Date   : 2026-01-29
+  Author : Bytrl
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+EnemyController:Update:
+  db C3 90 90 90 90 90 90 90
+
+[DISABLE]
+
+EnemyController:Update:
+  db 55 48 8B EC 48 83 EC 70
+
+{
+// ORIGINAL CODE - INJECTION POINT: EnemyController:Update
+
+57AF6239: 04 02                          - add al,02
+57AF623B: 05 04 03 01 50                 - add eax,50010304
+57AF6240: 00 00                          - add [rax],al
+57AF6242: 00 00                          - add [rax],al
+57AF6244: 00 00                          - add [rax],al
+57AF6246: 00 00                          - add [rax],al
+57AF6248: 00 00                          - add [rax],al
+57AF624A: 00 00                          - add [rax],al
+57AF624C: 00 00                          - add [rax],al
+57AF624E: 00 00                          - add [rax],al
+// ---------- INJECTING HERE ----------
+EnemyController:Update: 55                             - push rbp
+// ---------- DONE INJECTING  ----------
+EnemyController:Update+1: 48 8B EC                       - mov rbp,rsp
+EnemyController:Update+4: 48 83 EC 70                    - sub rsp,70
+EnemyController:Update+8: 48 89 75 F8                    - mov [rbp-08],rsi
+EnemyController:Update+c: 48 8B F1                       - mov rsi,rcx
+EnemyController:Update+f: 41 BA F0 7B 91 5E              - mov r10d,5E917BF0
+EnemyController:Update+15: 48 8B CE                       - mov rcx,rsi
+EnemyController:Update+18: 48 8D 64 24 00                 - lea rsp,[rsp+00]
+EnemyController:Update+1d: 90                             - nop 
+EnemyController:Update+1e: 49 BB A0 2F 81 57 00 00 00 00  - mov r11,UnityEngine.Component:GetComponent
+EnemyController:Update+28: 41 FF D3                       - call r11
+}
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142618</ID>
+              <Description>"Friendlys dont attack"</Description>
+              <Color>408080</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+FriendlyController:Update:
+db c3 90 90 90 90 90 90 90
+
+[DISABLE]
+
+FriendlyController:Update:
+db 55 48 8B EC 48 83 EC 30
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142590</ID>
+              <Description>"Teleport menu"</Description>
+              <Color>408080</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{$lua}
+if syntaxcheck then return end
+
+tpm_s = getAddressList().getMemoryRecordByDescription('Teleport menu')
+
+[ENABLE]
+
+-- Main form setup
+tpFRM = createForm(false)
+tpFRM.Caption = "Teleport Menu"
+tpFRM.Width = 300
+tpFRM.Height = 45
+tpFRM.Position = 'poScreenCenter'
+tpFRM.Color = 0x000000 tpFRM.AlphaBlend = true tpFRM.AlphaBlendValue = 200
+--tpFRM.FormStyle = 'fsSystemStayOnTop'
+tpFRM.BorderStyle = 'bsDialog'
+
+local filePath = getCheatEngineDir() .. "Area51_locations.txt"
+
+local defaultLocations = [[
+Helipad 1,3.277,2.041,2.036
+Helipad 2,3.279,2.882,2.036
+Top of water tower,-2.967,3.230,2.585
+Top of rock structure,3.383,3.267,2.998
+Top of water treatment facility,-2.909,2.393,2.516
+Far back of playspace,2.782,3.472,1.857
+]]
+
+local function createLocationsFile() if not fileExists(filePath) then local file = io.open(filePath, "w") if file then file:write(defaultLocations) file:close() end end end createLocationsFile()
+local function readLocationsFromFile() local locations = {} if fileExists(filePath) then for line in io.lines(filePath) do local name, x, y, z = line:match("([^,]+),([^,]+),([^,]+),([^,]+)") if name and x and y and z then table.insert(locations, {name = name, x = tonumber(x), y = tonumber(y), z = tonumber(z)}) end end end return locations end
+local function saveLocation(name, x, y, z) local file = io.open(filePath, "a") if file then file:write(string.format("%s,%.3f,%.3f,%.3f\n", name, x, y, z)) file:close() else print("Failed to open file: " .. filePath) end end
+
+--Init vals
+local coordx = 0 local coordy = 0 local coordz = 0
+
+
+local xCord=getAddressSafe('[pCords]+4')
+local zCord=getAddressSafe('[pCords]+C')
+local yCord=getAddressSafe('[pCords]+14')
+
+--Location Dropdown
+local locations = readLocationsFromFile()
+local TeleportSelectiondropdown = createComboBox(tpFRM)
+TeleportSelectiondropdown.Left = 1
+TeleportSelectiondropdown.Top = 20
+TeleportSelectiondropdown.Width = 150
+TeleportSelectiondropdown.Height = 25
+for _, loc in ipairs(locations) do TeleportSelectiondropdown.Items.add(loc.name) end
+
+local TeleportSelectionEditor = createCheckBox(tpFRM)
+TeleportSelectionEditor.Caption = 'Edit Dropdown Menu'
+TeleportSelectionEditor.Left = 5
+TeleportSelectionEditor.Top = TeleportSelectiondropdown.Top - 20
+TeleportSelectionEditor.Width = 150
+TeleportSelectionEditor.Height = 20
+TeleportSelectionEditor.onClick=function()
+  shellExecute(filePath)
+  TeleportSelectionEditor.Checked=false
+end
+
+
+-- Teleport button
+local TeleportButton = createButton(tpFRM)
+TeleportButton.Caption = "Teleport"
+TeleportButton.Left = TeleportSelectiondropdown.Left + TeleportSelectiondropdown.Width
+TeleportButton.Top = TeleportSelectiondropdown.Top - 1
+TeleportButton.Width = 75
+TeleportButton.Height = 25
+TeleportButton.OnClick = function()
+    local selectedIndex = TeleportSelectiondropdown.ItemIndex
+    if selectedIndex &gt;= 0 then
+        locations = readLocationsFromFile()
+        local loc = locations[selectedIndex + 1]
+        if loc then
+            writeFloat(xCord, loc.x)
+            writeFloat(yCord, loc.y)
+            writeFloat(zCord, loc.z)
+        end
+    end
+end
+
+-- Save location button
+local TeleportSaveButton = createButton(tpFRM)
+TeleportSaveButton.Caption = "Save"
+TeleportSaveButton.Left = TeleportButton.Left + TeleportButton.Width - 1
+TeleportSaveButton.Top = TeleportButton.Top
+TeleportSaveButton.Width = TeleportButton.Width
+TeleportSaveButton.Height = 25
+TeleportSaveButton.OnClick = function()
+    local name = inputQuery("Save Location", "Enter location name:", "")
+    if name then
+        coordx = readFloat(xCord) or 0
+        coordy = readFloat(yCord) or 0
+        coordz = readFloat(zCord) or 0
+        saveLocation(name, coordx, coordy, coordz)
+        TeleportSelectiondropdown.Items.add(name)
+    end
+end
+
+tpFRM.OnClose = function()
+    tpFRM.hide()
+    tpm_s.Active = false
+    return caFree
+end
+
+tpFRM.show()
+
+[DISABLE]
+
+tpFRM.hide() tpm_s=nil
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142740</ID>
+              <Description>"Add 10 levels"</Description>
+              <Color>408080</Color>
+              <GroupHeader>1</GroupHeader>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142741</ID>
+              <Description>"Fast levels"</Description>
+              <Color>408080</Color>
+              <GroupHeader>1</GroupHeader>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142591</ID>
+              <Description>"Flight - Space/LB=up  | Shift/RB=down"</Description>
+              <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+              <Color>408080</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{$lua}
+if syntaxcheck then return end
+
+if _G.Bytrl_FlightSpeedxy == nil then _G.Bytrl_FlightSpeedxy = 50 end
+if _G.Bytrl_FlightSpeedz == nil then _G.Bytrl_FlightSpeedz = 50 end
+
+[ENABLE]
+
+if flightTmr then flightTmr.destroy() flightTmr=nil end
+
+local function toRadIfDeg(a)
+  if a == nil then return 0 end
+  if math.abs(a) &gt; (2*math.pi + 0.5) then
+    return math.rad(a)
+  end
+  return a
+end
+
+local function clamp(v, mn, mx)
+  if v &lt; mn then return mn end
+  if v &gt; mx then return mx end
+  return v
+end
+
+flightTmr = createTimer()
+flightTmr.Interval = 10
+flightTmr.onTimer = function()
+
+  local VelocityX=getAddressSafe('[speed]+60')
+  local VelocityY=getAddressSafe('[speed]+68')
+  local VelocityZ=getAddressSafe('[speed]+64')
+  local ControlRotationYaw=getAddressSafe('[yaw]+28')
+
+  if not (VelocityX and VelocityY and VelocityZ and ControlRotationYaw) then return end
+
+  local yaw = toRadIfDeg(readFloat(ControlRotationYaw) or 0)
+
+  --local speed = 35.0
+  --local vertSpeed = 35.0
+  local speed = _G.Bytrl_FlightSpeedxy
+  local vertSpeed = _G.Bytrl_FlightSpeedz
+
+  local forward  = isKeyPressed(0x57) and 1 or 0 -- W
+  local backward = isKeyPressed(0x53) and 1 or 0 -- S
+  local left     = isKeyPressed(0x41) and 1 or 0 -- A
+  local right    = isKeyPressed(0x44) and 1 or 0 -- D
+  local upKey    = isKeyPressed(VK_SPACE) and 1 or 0
+  local downKey  = isKeyPressed(VK_SHIFT) and 1 or 0
+
+  -- gamepad
+  local pad = getXBox360ControllerState(0)
+  if pad then
+    local deadzone = 8000
+    local lx = (math.abs(pad.ThumbLeftX) &gt; deadzone) and (pad.ThumbLeftX / 32767.0) or 0
+    local ly = (math.abs(pad.ThumbLeftY) &gt; deadzone) and (pad.ThumbLeftY / 32767.0) or 0
+
+    if ly &gt; 0 then forward  = clamp(ly, 0, 1) end
+    if ly &lt; 0 then backward = clamp(-ly, 0, 1) end
+    if lx &gt; 0 then right    = clamp(lx, 0, 1) end
+    if lx &lt; 0 then left     = clamp(-lx, 0, 1) end
+
+    upKey   = pad.GAMEPAD_LEFT_SHOULDER and 1 or upKey
+    downKey = pad.GAMEPAD_RIGHT_SHOULDER and 1 or downKey
+  end
+
+  --local fb = backward - forward --some games
+  local fb = forward - backward --some other games
+  local lr = right - left
+  local ud = upKey - downKey
+
+  -- Corrected basis (Unreal-style yaw)---------
+  local fwdX = math.sin(yaw)
+  local fwdY = math.cos(yaw)
+  local rgtX = math.cos(yaw)
+  local rgtY = -math.sin(yaw)
+  ----------------------------------------------
+
+  local moveX = (fwdX * fb + rgtX * lr) * speed
+  local moveY = (fwdY * fb + rgtY * lr) * speed
+  local moveZ = ud * vertSpeed
+
+  writeFloat(VelocityX, moveX)
+  writeFloat(VelocityY, moveY)
+  writeFloat(VelocityZ, moveZ)
+end
+
+[DISABLE]
+if flightTmr then flightTmr.destroy() flightTmr=nil end
+if _G.Bytrl_FlightSpeedxy then _G.Bytrl_FlightSpeedxy = nil end
+if _G.Bytrl_FlightSpeedz then _G.Bytrl_FlightSpeedz = nil end
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>1337142592</ID>
+                  <Description>"Flight speed"</Description>
+                  <Color>408080</Color>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>{$lua}
+if syntaxcheck then return end
+
+[ENABLE]
+
+_G.Bytrl_FlightSpeedxy=_G.Bytrl_FlightSpeedxy or 35
+_G.Bytrl_FlightSpeedz=_G.Bytrl_FlightSpeedz or 35
+
+local fsform = createForm(false)
+fsform.Caption = "Bytrl Flight Speed Controller"
+fsform.Width = 320
+fsform.Height = 110
+fsform.Position = "poScreenCenter"
+
+-- Horizontal flight speed
+local lblDist = createLabel(fsform)
+lblDist.Caption = "Horizontal flight speed (xy axis): " .. _G.Bytrl_FlightSpeedxy
+lblDist.Left = 10
+lblDist.Top = 10
+
+local sDist = createTrackBar(fsform)
+sDist.Min = 1
+sDist.Max = 100
+sDist.Position = _G.Bytrl_FlightSpeedxy
+sDist.Left = 10
+sDist.Top = lblDist.Top + 15
+sDist.Width = 310
+sDist.OnChange = function()
+  _G.Bytrl_FlightSpeedxy = sDist.Position
+  lblDist.Caption = "horizontal flight speed: " .. sDist.Position
+end
+
+-- vertical flight speed
+local lblDist2 = createLabel(fsform)
+lblDist2.Caption = "Vertical flight speed (z axis): " .. _G.Bytrl_FlightSpeedz
+lblDist2.Left = 10
+lblDist2.Top = sDist.Top + 30
+
+local sDist2 = createTrackBar(fsform)
+sDist2.Min = 1
+sDist2.Max = 100
+sDist2.Position = _G.Bytrl_FlightSpeedz
+sDist2.Left = 10
+sDist2.Top = lblDist2.Top + 15
+sDist2.Width = 310
+sDist2.OnChange = function()
+  _G.Bytrl_FlightSpeedz = sDist2.Position
+  lblDist2.Caption = "vertical flight speed: " .. sDist2.Position
+end
+
+fsform.OnClose = function()
+  fsform.destroy()
+  resetClick(memrec)
+end
+
+fsform.show()
+
+[DISABLE]
+
+if fsform then
+  fsform.close()
+  fsform = nil
+end
+
+</AssemblerScript>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142716</ID>
+              <Description>"Increase speed"</Description>
+              <Color>408080</Color>
+              <GroupHeader>1</GroupHeader>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142717</ID>
+              <Description>"Moon gravity"</Description>
+              <Color>408080</Color>
+              <GroupHeader>1</GroupHeader>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142719</ID>
+              <Description>"God mode"</Description>
+              <Color>408080</Color>
+              <GroupHeader>1</GroupHeader>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142739</ID>
+              <Description>"Adjust cam distance"</Description>
+              <Color>408080</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{$lua}
+if syntaxcheck then return end
+
+[ENABLE]
+
+local camDist=getAddressSafe('[yaw]+34')
+local camDistDefault=readFloat(camDist)
+
+local fsform = createForm(false)
+fsform.Caption = "Cam distance Controller"
+fsform.Width = 320
+fsform.Height = 60
+fsform.Position = "poScreenCenter"
+
+local lblDist = createLabel(fsform)
+lblDist.Caption = "Cam distance: " .. camDistDefault
+lblDist.Left = 10
+lblDist.Top = 10
+
+local sDist = createTrackBar(fsform)
+sDist.Min = 1
+sDist.Max = 100
+sDist.Position = camDistDefault
+sDist.Left = 10
+sDist.Top = lblDist.Top + 15
+sDist.Width = 310
+sDist.OnChange = function()
+  writeFloat(camDist,sDist.Position)
+  lblDist.Caption = "Cam distance: " .. sDist.Position
+end
+
+fsform.OnClose = function()
+  fsform.destroy()
+  resetClick(memrec)
+end
+
+fsform.show()
+
+[DISABLE]
+
+if fsform then
+  fsform.close()
+  fsform = nil
+end
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1337142745</ID>
+              <Description>"Add $10000"</Description>
+              <Color>408080</Color>
+              <GroupHeader>1</GroupHeader>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Comments>--entity 5fdab4d7-9156-48e0-b7a2-d9a1fb7dab98
+--player Bytrl
+--creative mode
+	gamemode c
+	
+--adventure mode
+	gamemode a
+entity stats dump --player Bytrl
+entity stats set Health 50 --player Bytrl
+entity stats set Stamina 10 --player Bytrl
+entity stats set StaminaRegenDelay 50 --player Bytrl
+entity stats set Immunity 50 --player Bytrl
+entity stats set Oxygen 50 --player Bytrl
+entity stats set Mana 50 --player Bytrl
+	
+  Unknown: 0.00
+  DeployablePreview: 0.00
+  SignatureCharges: 0.00
+  Ammo: 0.00
+  Oxygen: 100.00
+  SignatureEnergy: 0.00
+  Mana: 0.00
+  MagicCharges: 0.00
+  Health: 100.00
+  Stamina: 10.00
+  GlidingActive: 0.00
+  StaminaRegenDelay: 0.00
+  Immunity: 0.00
+	
+--get invulnerability
+  entity invulnerable --player Bytrl
+	
+--remove invulnerability
+  entity invulnerable --player Bytrl --remove
+</Comments>
+  <DisassemblerComments>
+    <DisassemblerComment>
+      <Address>"mcc-win64-shipping.exe"+E98DC6</Address>
+      <Comment>Jumps To 140701984918985</Comment>
+      <Header>Intercepted Opcode</Header>
+    </DisassemblerComment>
+    <DisassemblerComment>
+      <Address>"mcc-win64-shipping.exe"+E9F716</Address>
+      <Comment>Jumps To 140699801155354</Comment>
+      <Header>Intercepted Opcode</Header>
+    </DisassemblerComment>
+    <DisassemblerComment>
+      <Address>"halo3.dll"+E2050</Address>
+      <Comment>Jumps To 140735068381267</Comment>
+      <Header>Intercepted Opcode</Header>
+    </DisassemblerComment>
+    <DisassemblerComment>
+      <Address>"halo3.dll"+1317E0</Address>
+      <Comment>3rd person (nop here)
+</Comment>
+    </DisassemblerComment>
+    <DisassemblerComment>
+      <Address>"halo3.dll"+131838</Address>
+      <Comment>cam follows vehicles
+</Comment>
+    </DisassemblerComment>
+    <DisassemblerComment>
+      <Address>"halo3.dll"+17EB84</Address>
+      <Comment>detach cam entirely
+</Comment>
+    </DisassemblerComment>
+    <DisassemblerComment>
+      <Address>"ntdll.dll"+32B26</Address>
+      <Comment>Jumps To 140726732204842</Comment>
+      <Header>Intercepted Opcode</Header>
+    </DisassemblerComment>
+  </DisassemblerComments>
+</CheatTable>

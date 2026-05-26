@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>44</ID>
+      <Description>"Activate (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Ninja Rift.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Ninja Rift 1.0 by Sintrix";
+if not((MainForm.Caption):match("Ninja Rift")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('Sintrix / Build 16214512') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'Sintrix / Build 16214512'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+{$Lua}
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,false);
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>2</ID>
+          <Description>"Infinite Health (Take Damage)"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscan(dmg,89 46 1C 8B 46 1C 83)
+alloc(newmem,$1000)
+label(code return)
+
+newmem:
+cmp dword ptr [esi+0FFC],#0
+jne code
+mov eax,[esi+1C]
+mov [esi+1C],eax
+mov eax,[esi+1C]
+jmp return
+
+code:
+  mov [esi+1C],eax
+  mov eax,[esi+1C]
+  jmp return
+
+dmg:
+  jmp newmem
+  nop
+return:
+registersymbol(dmg)
+
+[DISABLE]
+
+dmg:
+  db 89 46 1C 8B 46 1C
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7</ID>
+          <Description>"One Hit Kill"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : Ninja Rift.exe
+  Version: 
+  Date   : 2024-11-12
+  Author : 19199
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscan(ohk,8B 58 1C 66 0F 57 C9) // should be unique
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+cmp dword ptr [eax+34],#0
+jne code
+mov [eax+1C],#0
+mov ebx,[eax+1C]
+xorpd xmm1,xmm1
+jmp code
+
+code:
+  mov ebx,[eax+1C]
+  xorpd xmm1,xmm1
+  jmp return
+
+ohk:
+  jmp newmem
+  nop 2
+return:
+registersymbol(ohk)
+
+[DISABLE]
+
+ohk:
+  db 8B 58 1C 66 0F 57 C9
+
+unregistersymbol(ohk)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: 1C40BC78
+
+1C40BC4A: F2 0F 5E C1              - divsd xmm0,xmm1
+1C40BC4E: 83 EC 08                 - sub esp,08
+1C40BC51: 83 EC 08                 - sub esp,08
+1C40BC54: 66 0F D6 04 24           - movq [esp],xmm0
+1C40BC59: E8 72 09 9F 5C           - call "Adobe AIR.dll"+51C5D0
+1C40BC5E: 83 C4 10                 - add esp,10
+1C40BC61: 8B 4D 8C                 - mov ecx,[ebp-74]
+1C40BC64: 8B 85 74 FF FF FF        - mov eax,[ebp-0000008C]
+1C40BC6A: DD 9D 68 FF FF FF        - fstp qword ptr [ebp-00000098]
+1C40BC70: F3 0F 7E 85 68 FF FF FF  - movq xmm0,[ebp-00000098]
+// ---------- INJECTING HERE ----------
+1C40BC78: 8B 58 1C                 - mov ebx,[eax+1C]
+// ---------- DONE INJECTING  ----------
+1C40BC7B: 66 0F 57 C9              - xorpd xmm1,xmm1
+1C40BC7F: F2 0F 2A CB              - cvtsi2sd xmm1,ebx
+1C40BC83: 66 0F 2E C1              - ucomisd xmm0,xmm1
+1C40BC87: 0F 93 DB                 - setae bl
+1C40BC8A: 0F B6 DB                 - movzx ebx,bl
+1C40BC8D: C1 E3 03                 - shl ebx,03
+1C40BC90: 8D 5B 05                 - lea ebx,[ebx+05]
+1C40BC93: 89 9D 74 FF FF FF        - mov [ebp-0000008C],ebx
+1C40BC99: 8D 89 48 0C 00 00        - lea ecx,[ecx+00000C48]
+1C40BC9F: 8D 55 80                 - lea edx,[ebp-80]
+}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>0</ID>
+          <Description>"Infinite Chakra (Use Skill)"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{ Game   : Ninja Rift.exe
+  Version: 
+  Date   : 2024-11-12
+  Author : 19199
+
+  This script does blah blah blah
+}
+
+[ENABLE]
+
+aobscan(cp,5C 8B 45 10 8B 08 8B 41 28 8B 4D F0) // should be unique
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov [ecx+28],#100
+  mov eax,[ecx+28]
+  mov ecx,[ebp-10]
+  jmp return
+
+cp+06:
+  jmp newmem
+  nop
+return:
+registersymbol(cp)
+
+[DISABLE]
+
+cp+06:
+  db 8B 41 28 8B 4D F0
+
+unregistersymbol(cp)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: 1BC8E366
+
+1BC8E343: 89 4D F4           - mov [ebp-0C],ecx
+1BC8E346: 89 5D F0           - mov [ebp-10],ebx
+1BC8E349: 89 15 54 A0 95 07  - mov [0795A054],edx
+1BC8E34F: 8B 1D 44 A0 95 07  - mov ebx,[0795A044]
+1BC8E355: 3B D3              - cmp edx,ebx
+1BC8E357: 8B 5D FC           - mov ebx,[ebp-04]
+1BC8E35A: 73 08              - jae 1BC8E364
+1BC8E35C: E8 EF 73 CF 5C     - call "Adobe AIR.dll"+A5750
+1BC8E361: 8B 45 10           - mov eax,[ebp+10]
+1BC8E364: 8B 08              - mov ecx,[eax]
+// ---------- INJECTING HERE ----------
+1BC8E366: 8B 41 28           - mov eax,[ecx+28]
+// ---------- DONE INJECTING  ----------
+1BC8E369: 8B 4D F0           - mov ecx,[ebp-10]
+1BC8E36C: 89 0D 54 A0 95 07  - mov [0795A054],ecx
+1BC8E372: 8B E5              - mov esp,ebp
+1BC8E374: 5D                 - pop ebp
+1BC8E375: C3                 - ret 
+1BC8E376: CC                 - int 3 
+1BC8E377: CC                 - int 3 
+1BC8E378: CC                 - int 3 
+1BC8E379: CC                 - int 3 
+1BC8E37A: CC                 - int 3 
+}
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>67</ID>
+      <Description>"Join our Discord server for updates, tables, and more!"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

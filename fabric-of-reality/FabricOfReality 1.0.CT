@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>104</ID>
+      <Description>"-&gt; Start Table &lt;-"</Description>
+      <Options moHideChildren="1"/>
+      <LastState Activated="1"/>
+      <Color>00FF00</Color>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local function startTable(process, title, footer)
+  OpenProcess(process);
+  if process ~= process or (readInteger(process) == nil) then
+     error(ShowMessage("Failed To Attach To Process"))
+  end
+  --Set Window Title
+  if not((MainForm.Caption):match(title)) then
+  MainForm.Caption = title..' ~ '..MainForm.Caption
+  end
+
+  --Credits
+  if MainForm.lblSigned.Caption:match(footer) == nil then
+    local Main = MainForm.lblSigned
+    local MadeBy = createPanel(Main.Parent)
+
+
+    MadeBy.AutoSize = true
+    MadeBy.Anchors = '[akTop,akRight,akLeft]'
+    MadeBy.AnchorSideTop.Control = MadeBy.Parent
+    MadeBy.AnchorSideTop.Side = asrCenter
+    MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+    MadeBy.AnchorSideRight.Side = asrLeft
+    MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+    MadeBy.AnchorSideLeft.Side = asrRight
+
+    Main.Parent = MadeBy
+    Main.Visible = true
+    Main.Caption = footer
+    Main.Font.Size = 12
+    Main.Font.Style = '[fsBold]'
+    Main.Font.Quality = 'fqCleartypeNatural'
+    Main.AnchorSideTop.Control = MadeBy
+    Main.AnchorSideTop.Side = asrCenter
+    Main.AnchorSideLeft.Control = MadeBy
+    Main.AnchorSideLeft.Side = asrCenter
+  end
+end
+registerLuaFunctionHighlight("startTable")
+startTable('FabricOfReality.exe','ᓚᘏᗢ Fabric Of Reality v1.0','By Sintrix.net / Build 11540822')
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+{$Lua}
+cycleFullCompact(nil,false);
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>434</ID>
+          <Description>"-&gt; Initialize "</Description>
+          <Options moHideChildren="1"/>
+          <LastState Activated="1"/>
+          <Color>FFFF00</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$Lua}
+--dont run on syntaxcheck
+if syntaxcheck then return end
+
+-- setup monopipe
+if not monopipe then
+   if LaunchMonoDataCollector() == 0 then
+      ShowMessage('Failed To Launch Mono Data Collector')
+   end
+end
+
+
+{$asm}
+[DISABLE]
+{$lua}
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>4</ID>
+              <Description>"God Mode"</Description>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  FabricOfReality.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  godmode  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, Player:FixedUpdate+93)
+
+alloc(newmem,1024)
+alloc(obytes_godmode, 10)
+label(return code)
+
+registersymbol(obytes_godmode)
+
+obytes_godmode:
+readmem(address, 10)
+
+newmem:
+
+code:
+ mov [rsi+000000C0],(float)999
+ movss xmm0,[rsi+000000C0]
+ jmp return
+
+address:
+ jmp newmem
+ nop 3
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_godmode, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>1</ID>
+              <Description>"-&gt; Set Money (in Match)"</Description>
+              <Options moHideChildren="1"/>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  FabricOfReality.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  money  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, Player:FixedUpdate+2723)
+
+alloc(newmem,1024)
+alloc(obytes_money, 10)
+label(return code)
+
+registersymbol(obytes_money newmoney)
+
+obytes_money:
+readmem(address, 10)
+
+newmem:
+
+code:
+ push rcx
+ mov rcx, [newmoney]
+ mov [rax],rcx
+ pop rcx
+ movss xmm0,[rax]
+ cvtss2sd xmm0,xmm0
+ jmp return
+
+newmoney:
+dd (float)999999
+
+address:
+ jmp newmem
+ nop 3
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_money, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>2</ID>
+                  <Description>"Amount"</Description>
+                  <LastState Value="999999" RealAddress="220BDE70019"/>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>newmoney</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>6</ID>
+              <Description>"-&gt; Set XP"</Description>
+              <Options moHideChildren="1"/>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  FabricOfReality.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  xpset  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, Player:GainXP+17)
+
+alloc(newmem,1024)
+alloc(obytes_xpset, 10)
+label(return code)
+
+registersymbol(obytes_xpset xpamt)
+
+obytes_xpset:
+readmem(address, 10)
+
+newmem:
+
+code:
+ push rax
+ mov rax, [xpamt]
+ mov [rsi+00000100], rax
+ pop rax
+ movss xmm0,[rsi+00000100]
+ jmp return
+
+xpamt:
+dd (float)90
+
+address:
+ jmp newmem
+ nop 3
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_xpset, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>7</ID>
+                  <Description>"Amount"</Description>
+                  <LastState Value="90" RealAddress="220BDF0001D"/>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>xpamt</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>8</ID>
+              <Description>"-&gt; Get Card Slot (on Click)"</Description>
+              <Options moHideChildren="1"/>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  FabricOfReality.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  cardedit  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, CardSlotSelector:Update+abd)
+
+alloc(newmem,1024)
+alloc(obytes_cardedit, 10)
+label(return code)
+
+registersymbol(obytes_cardedit selcardslot)
+
+obytes_cardedit:
+readmem(address, 10)
+
+newmem:
+
+code:
+ mov [selcardslot], rax
+ movzx eax,byte ptr [rax+74]
+ test eax,eax
+ jmp return
+
+selcardslot:
+dd #0
+
+address:
+ jmp newmem
+ nop
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_cardedit, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>9</ID>
+                  <Description>"SelectedCardSlot"</Description>
+                  <LastState Value="3142323496" RealAddress="220BD4C5CF0"/>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>selcardslot</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>11</ID>
+                      <Description>"Card"</Description>
+                      <Options moManualExpandCollapse="1"/>
+                      <LastState Value="3152140864" RealAddress="22164FB5500"/>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <Color>FFFF00</Color>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+58</Address>
+                      <Offsets>
+                        <Offset>0</Offset>
+                      </Offsets>
+                      <CheatEntries>
+                        <CheatEntry>
+                          <ID>12</ID>
+                          <Description>"cardLevel"</Description>
+                          <LastState Value="90" RealAddress="22164FB5558"/>
+                          <VariableType>4 Bytes</VariableType>
+                          <Address>+58</Address>
+                        </CheatEntry>
+                        <CheatEntry>
+                          <ID>13</ID>
+                          <Description>"modifierLevel"</Description>
+                          <LastState Value="109" RealAddress="22164FB555C"/>
+                          <VariableType>4 Bytes</VariableType>
+                          <Address>+5C</Address>
+                        </CheatEntry>
+                        <CheatEntry>
+                          <ID>14</ID>
+                          <Description>"effectLevel"</Description>
+                          <LastState Value="111" RealAddress="22164FB5560"/>
+                          <VariableType>4 Bytes</VariableType>
+                          <Address>+60</Address>
+                        </CheatEntry>
+                        <CheatEntry>
+                          <ID>15</ID>
+                          <Description>"pointsAvailable"</Description>
+                          <LastState Value="770" RealAddress="22164FB5564"/>
+                          <VariableType>4 Bytes</VariableType>
+                          <Address>+64</Address>
+                        </CheatEntry>
+                        <CheatEntry>
+                          <ID>16</ID>
+                          <Description>"xp"</Description>
+                          <LastState Value="29.02926826" RealAddress="22164FB5568"/>
+                          <VariableType>Float</VariableType>
+                          <Address>+68</Address>
+                        </CheatEntry>
+                        <CheatEntry>
+                          <ID>17</ID>
+                          <Description>"boosted"</Description>
+                          <LastState Value="0" RealAddress="22164FB5575"/>
+                          <VariableType>Byte</VariableType>
+                          <Address>+75</Address>
+                        </CheatEntry>
+                      </CheatEntries>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>10</ID>
+                      <Description>"isLocked"</Description>
+                      <LastState Value="0" RealAddress="220BD4C5D64"/>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Byte</VariableType>
+                      <Address>+74</Address>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>435</ID>
+      <Description>"-&gt; Extra"</Description>
+      <Options moHideChildren="1"/>
+      <LastState Value="" Activated="1" RealAddress="00000000"/>
+      <Color>4080FF</Color>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>447</ID>
+          <Description>"Join Discord"</Description>
+          <LastState/>
+          <Color>8000FF</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$lua}
+shellExecute("https://discord.gg/n7QPrYn7p5")
+ 
+{$asm}
+[DISABLE]
+//code from here till the end of the code will be used to disable the cheat
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Structures StructVersion="2">
+    <Structure Name="CardSlot" AutoFill="0" AutoCreate="1" DefaultHex="0" AutoDestroy="0" DoNotSaveLocal="0" RLECompression="1" AutoCreateStructsize="4096">
+      <Elements>
+        <Element Offset="16" Vartype="Pointer" Bytesize="8" OffsetHex="00000010" Description="m_CachedPtr" DisplayMethod="unsigned integer"/>
+        <Element Offset="24" Vartype="Pointer" Bytesize="8" OffsetHex="00000018" Description="cardSlotSpriteRenderer" DisplayMethod="unsigned integer"/>
+        <Element Offset="32" Vartype="Pointer" Bytesize="8" OffsetHex="00000020" Description="patternSpriteRenderer" DisplayMethod="unsigned integer"/>
+        <Element Offset="40" Vartype="Pointer" Bytesize="8" OffsetHex="00000028" Description="modifierSpriteRenderer" DisplayMethod="unsigned integer"/>
+        <Element Offset="48" Vartype="Pointer" Bytesize="8" OffsetHex="00000030" Description="effectSpriteRenderer" DisplayMethod="unsigned integer"/>
+        <Element Offset="56" Vartype="Pointer" Bytesize="8" OffsetHex="00000038" Description="highlightRenderer" DisplayMethod="unsigned integer"/>
+        <Element Offset="64" Vartype="Pointer" Bytesize="8" OffsetHex="00000040" Description="border" DisplayMethod="unsigned integer"/>
+        <Element Offset="72" Vartype="Pointer" Bytesize="8" OffsetHex="00000048" Description="lockCover" DisplayMethod="unsigned integer"/>
+        <Element Offset="80" Vartype="Pointer" Bytesize="8" OffsetHex="00000050" Description="lockText" DisplayMethod="unsigned integer"/>
+        <Element Offset="88" Vartype="Pointer" Bytesize="8" OffsetHex="00000058" Description="info" DisplayMethod="unsigned integer"/>
+        <Element Offset="96" Vartype="Pointer" Bytesize="8" OffsetHex="00000060" Description="levelEffect" DisplayMethod="unsigned integer"/>
+        <Element Offset="104" Vartype="Pointer" Bytesize="8" OffsetHex="00000068" Description="synergyEffect" DisplayMethod="unsigned integer"/>
+        <Element Offset="112" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000070" Description="orderInLayer" DisplayMethod="unsigned integer"/>
+        <Element Offset="116" Vartype="Byte" Bytesize="1" OffsetHex="00000074" Description="locked" DisplayMethod="unsigned integer"/>
+        <Element Offset="120" Vartype="Float" Bytesize="4" OffsetHex="00000078" Description="slotPosition.x" DisplayMethod="unsigned integer"/>
+        <Element Offset="124" Vartype="Float" Bytesize="4" OffsetHex="0000007C" Description="slotPosition.y" DisplayMethod="unsigned integer"/>
+        <Element Offset="128" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000080" Description="highlightMode" DisplayMethod="unsigned integer"/>
+        <Element Offset="132" Vartype="Byte" Bytesize="1" OffsetHex="00000084" Description="mouseSelecting" DisplayMethod="unsigned integer"/>
+        <Element Offset="133" Vartype="Byte" Bytesize="1" OffsetHex="00000085" Description="lastSynergyState" DisplayMethod="unsigned integer"/>
+      </Elements>
+    </Structure>
+    <Structure Name="CardInfo" AutoFill="0" AutoCreate="1" DefaultHex="0" AutoDestroy="0" DoNotSaveLocal="0" RLECompression="1" AutoCreateStructsize="4096">
+      <Elements>
+        <Element Offset="16" Vartype="Pointer" Bytesize="8" OffsetHex="00000010" Description="patternName" DisplayMethod="unsigned integer"/>
+        <Element Offset="24" Vartype="Pointer" Bytesize="8" OffsetHex="00000018" Description="modifierName" DisplayMethod="unsigned integer"/>
+        <Element Offset="32" Vartype="Pointer" Bytesize="8" OffsetHex="00000020" Description="effectName" DisplayMethod="unsigned integer"/>
+        <Element Offset="40" Vartype="Pointer" Bytesize="8" OffsetHex="00000028" Description="cardSprite" DisplayMethod="unsigned integer"/>
+        <Element Offset="48" Vartype="Pointer" Bytesize="8" OffsetHex="00000030" Description="slotSprite" DisplayMethod="unsigned integer"/>
+        <Element Offset="56" Vartype="Pointer" Bytesize="8" OffsetHex="00000038" Description="modifierSprite" DisplayMethod="unsigned integer"/>
+        <Element Offset="64" Vartype="Pointer" Bytesize="8" OffsetHex="00000040" Description="effectSprite" DisplayMethod="unsigned integer"/>
+        <Element Offset="72" Vartype="Pointer" Bytesize="8" OffsetHex="00000048" Description="pattern" DisplayMethod="unsigned integer"/>
+        <Element Offset="80" Vartype="Pointer" Bytesize="8" OffsetHex="00000050" Description="upgrades" DisplayMethod="unsigned integer"/>
+        <Element Offset="88" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000058" Description="cardLevel" DisplayMethod="unsigned integer"/>
+        <Element Offset="92" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000005C" Description="modifierLevel" DisplayMethod="unsigned integer"/>
+        <Element Offset="96" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000060" Description="effectLevel" DisplayMethod="unsigned integer"/>
+        <Element Offset="100" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000064" Description="pointsAvailable" DisplayMethod="unsigned integer"/>
+        <Element Offset="104" Vartype="Float" Bytesize="4" OffsetHex="00000068" Description="xp" DisplayMethod="unsigned integer"/>
+        <Element Offset="108" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000006C" Description="privateBuffID" DisplayMethod="unsigned integer"/>
+        <Element Offset="112" Vartype="Float" Bytesize="4" OffsetHex="00000070" Description="wearAndTearAmount" DisplayMethod="unsigned integer"/>
+        <Element Offset="116" Vartype="Byte" Bytesize="1" OffsetHex="00000074" Description="identicalAbove" DisplayMethod="unsigned integer"/>
+        <Element Offset="117" Vartype="Byte" Bytesize="1" OffsetHex="00000075" Description="boosted" DisplayMethod="unsigned integer"/>
+        <Element Offset="120" Vartype="Float" Bytesize="4" OffsetHex="00000078" Description="statUseCount" DisplayMethod="unsigned integer"/>
+        <Element Offset="124" Vartype="Float" Bytesize="4" OffsetHex="0000007C" Description="statTotalDamageDealt" DisplayMethod="unsigned integer"/>
+        <Element Offset="128" Vartype="Float" Bytesize="4" OffsetHex="00000080" Description="statTotalCrits" DisplayMethod="unsigned integer"/>
+        <Element Offset="132" Vartype="Float" Bytesize="4" OffsetHex="00000084" Description="statTotalKnockbackDealt" DisplayMethod="unsigned integer"/>
+        <Element Offset="136" Vartype="Float" Bytesize="4" OffsetHex="00000088" Description="statTotalBulletsHit" DisplayMethod="unsigned integer"/>
+        <Element Offset="140" Vartype="Float" Bytesize="4" OffsetHex="0000008C" Description="statEffectTime" DisplayMethod="unsigned integer"/>
+        <Element Offset="144" Vartype="Byte" Bytesize="1" OffsetHex="00000090" Description="bonusRecyclePoint" DisplayMethod="unsigned integer"/>
+        <Element Offset="145" Vartype="Byte" Bytesize="1" OffsetHex="00000091" Description="bonusSynergyPoint" DisplayMethod="unsigned integer"/>
+      </Elements>
+    </Structure>
+  </Structures>
+</CheatTable>

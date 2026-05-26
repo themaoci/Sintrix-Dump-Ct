@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>452</ID>
+      <Description>"-&gt; Start Table &lt;-"</Description>
+      <Options moHideChildren="1"/>
+      <LastState Activated="1"/>
+      <Color>00FF00</Color>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'NGUIdle.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "NGUIdle v1.0";
+if not((MainForm.Caption):match("NGUIdle")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('By Sintrix / Build 6938742') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'By Sintrix / Build 6938742'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+{$lua}
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu();
+cycleFullCompact(nil,false);
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>434</ID>
+          <Description>"-&gt; Initialize "</Description>
+          <Options moHideChildren="1"/>
+          <LastState Activated="1"/>
+          <Color>FFFF00</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$Lua}
+--dont run on syntaxcheck
+if syntaxcheck then return end
+
+-- setup monopipe
+if not monopipe then
+   if LaunchMonoDataCollector() == 0 then
+      ShowMessage('Failed To Launch Mono Data Collector')
+   end
+end
+
+
+{$asm}
+[DISABLE]
+{$lua}
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>1</ID>
+              <Description>"2.147 Billion Energy"</Description>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>
+define(address,Energy:addEnergy+17f)
+
+
+[ENABLE]
+
+alloc(newmem,$1000,Energy:addEnergy+17f)
+alloc(obytes_infenergy, 7)
+label(code)
+label(return)
+registersymbol(obytes_infenergy)
+
+obytes_infenergy:
+readmem(address,7)
+
+newmem:
+
+code:
+  mov [rax+00000430],#2147000000
+  jmp return
+
+
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+readmem(obytes_infenergy, 7)
+  // mov [rax+00000430],rcx
+
+dealloc(*)
+unregistersymbol(*)
+
+{
+// ORIGINAL CODE - INJECTION POINT: Energy:addEnergy+17f
+
+Energy:addEnergy+14f: 48 8B 89 28 04 00 00           - mov rcx,[rcx+00000428]
+Energy:addEnergy+156: 48 8B F8                       - mov rdi,rax
+Energy:addEnergy+159: 48 2B F9                       - sub rdi,rcx
+Energy:addEnergy+15c: 48 8B 46 20                    - mov rax,[rsi+20]
+Energy:addEnergy+160: 48 8B 88 28 04 00 00           - mov rcx,[rax+00000428]
+Energy:addEnergy+167: 48 03 CF                       - add rcx,rdi
+Energy:addEnergy+16a: 48 89 88 28 04 00 00           - mov [rax+00000428],rcx
+Energy:addEnergy+171: 48 8B 46 20                    - mov rax,[rsi+20]
+Energy:addEnergy+175: 48 8B 88 30 04 00 00           - mov rcx,[rax+00000430]
+Energy:addEnergy+17c: 48 03 CF                       - add rcx,rdi
+// ---------- INJECTING HERE ----------
+Energy:addEnergy+17f: 48 89 88 30 04 00 00           - mov [rax+00000430],rcx
+// ---------- DONE INJECTING  ----------
+Energy:addEnergy+186: 48 8B 46 20                    - mov rax,[rsi+20]
+Energy:addEnergy+18a: 48 8B 80 C0 02 00 00           - mov rax,[rax+000002C0]
+Energy:addEnergy+191: 48 8B 40 20                    - mov rax,[rax+20]
+Energy:addEnergy+195: 48 03 C7                       - add rax,rdi
+Energy:addEnergy+198: F2 48 0F 2A C0                 - cvtsi2sd xmm0,rax
+Energy:addEnergy+19d: 48 8B 46 20                    - mov rax,[rsi+20]
+Energy:addEnergy+1a1: 83 38 00                       - cmp dword ptr [rax],00
+Energy:addEnergy+1a4: 48 B8 00 00 84 E2 50 6C E6 7C  - mov rax,7CE66C50E2840000
+Energy:addEnergy+1ae: F2 48 0F 2A C8                 - cvtsi2sd xmm1,rax
+Energy:addEnergy+1b3: 66 0F 2F C8                    - comisd xmm1,xmm0
+}
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>351</ID>
+              <Description>"2.147 Billion Magic"</Description>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  NGUIdle.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  infmagic  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, MagicDisplay:updateMagicBar+2b1)
+
+alloc(newmem,1024)
+alloc(obytes_infmagic, 10)
+label(return code)
+
+registersymbol(obytes_infmagic)
+
+obytes_infmagic:
+readmem(address, 10)
+
+newmem:
+
+
+code:
+ mov [rax+20],#2147000000
+ mov rcx,rsi
+ jmp return
+
+address:
+ jmp newmem
+ nop 2
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_infmagic, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>353</ID>
+              <Description>"2.147 Billion Arbitrary Points"</Description>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  NGUIdle.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  infap  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, ButtonShower:showPotionTimer+68c)
+
+alloc(newmem,1024)
+alloc(obytes_infap, 10)
+label(return code)
+
+registersymbol(obytes_infap)
+
+obytes_infap:
+readmem(address, 10)
+
+newmem:
+mov [rcx+60],#2147000000
+
+code:
+ mov rcx,[rcx+60]
+ cvtsi2sd xmm0,rcx
+ jmp return
+
+address:
+ jmp newmem
+ nop 4
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_infap, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>354</ID>
+              <Description>"2.7 Billion Exp (on buy)"</Description>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  NGUIdle.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  infexp  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, EnergyPurchases:buyEnergySpeed10+41)
+
+alloc(newmem,1024)
+alloc(obytes_infexp, 10)
+label(return code)
+
+registersymbol(obytes_infexp)
+
+obytes_infexp:
+readmem(address, 10)
+
+newmem:
+
+code:
+ mov [rax+00000408],#999999999999999
+ jmp return
+
+address:
+ jmp newmem
+ nop 2
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_infexp, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>175</ID>
+              <Description>"100 Octillion Gold"</Description>
+              <LastState/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Target:  NGUIdle.exe
+//Author:  Salis
+//Credit to METHOS for custom Template LUA
+
+[ENABLE]
+
+////////////////////////  infgold  \\\\\\\\\\\\\\\\\\\\\\\\
+
+define(address, AttackDefense:updateGold+51)
+
+alloc(newmem,1024)
+alloc(obytes_infgold, 10)
+label(return code)
+
+registersymbol(obytes_infgold)
+
+obytes_infgold:
+readmem(address, 10)
+
+newmem:
+ fld qword ptr [newdub]
+ fstp qword ptr [rax+000003C0]
+
+code:
+ movsd xmm0,[rax+000003C0]
+ jmp return
+
+newdub:
+dq (double)99999999999999999999999999999
+
+address:
+ jmp newmem
+ nop 3
+return:
+
+
+[DISABLE]
+
+address:
+readmem(obytes_infgold, 10)
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>348</ID>
+              <Description>"Weak Boss"</Description>
+              <LastState Activated="1"/>
+              <Color>00FF00</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{ Game   : NGUIdle.exe
+  Version: 
+  Date   : 2024-10-20
+  Author : User
+
+  This script does blah blah blah
+}
+
+define(address,BossController:updateBars+95)
+
+
+[ENABLE]
+
+alloc(newmem,$1000,BossController:updateBars+95)
+alloc(obytes_weakboss, 8)
+label(code)
+label(return)
+
+obytes_weakboss:
+readmem(address, 8)
+
+newmem:
+  fld qword ptr [onedub]
+  fstp qword ptr [rcx+00000460]
+  fld qword ptr [onedub]
+  fstp qword ptr [rcx+00000468]
+  fld qword ptr [onedub]
+  fstp qword ptr [rcx+00000470]
+  fld qword ptr [onedub]
+  fstp qword ptr [rcx+00000478]
+  fld qword ptr [onedub]
+  fstp qword ptr [rcx+00000480]
+
+
+
+
+code:
+  movsd xmm1,[rcx+00000480]
+  jmp return
+
+onedub:
+dq (double)1
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+readmem(obytes_weakboss, 8)
+  // movsd xmm1,[rcx+00000480]
+
+dealloc(*)
+
+{
+// ORIGINAL CODE - INJECTION POINT: BossController:updateBars+95
+
+BossController:updateBars+68: 48 8B C8                 - mov rcx,rax
+BossController:updateBars+6b: F2 0F 10 C8              - movsd xmm1,xmm0
+BossController:updateBars+6f: F2 0F 5A C9              - cvtsd2ss xmm1,xmm1
+BossController:updateBars+73: 48 8B 00                 - mov rax,[rax]
+BossController:updateBars+76: FF 90 F0 01 00 00        - call qword ptr [rax+000001F0]
+BossController:updateBars+7c: E9 65 00 00 00           - jmp BossController:updateBars+e6
+BossController:updateBars+81: 48 8B 46 38              - mov rax,[rsi+38]
+BossController:updateBars+85: 48 8B 4E 20              - mov rcx,[rsi+20]
+BossController:updateBars+89: F2 0F 10 81 78 04 00 00  - movsd xmm0,[rcx+00000478]
+BossController:updateBars+91: 48 8B 4E 20              - mov rcx,[rsi+20]
+// ---------- INJECTING HERE ----------
+BossController:updateBars+95: F2 0F 10 89 80 04 00 00  - movsd xmm1,[rcx+00000480]
+// ---------- DONE INJECTING  ----------
+BossController:updateBars+9d: F2 0F 5E C1              - divsd xmm0,xmm1
+BossController:updateBars+a1: F2 0F 5A C0              - cvtsd2ss xmm0,xmm0
+BossController:updateBars+a5: F3 0F 5A C0              - cvtss2sd xmm0,xmm0
+BossController:updateBars+a9: 48 8B C8                 - mov rcx,rax
+BossController:updateBars+ac: F2 0F 10 C8              - movsd xmm1,xmm0
+BossController:updateBars+b0: F2 0F 5A C9              - cvtsd2ss xmm1,xmm1
+BossController:updateBars+b4: 48 8B 00                 - mov rax,[rax]
+BossController:updateBars+b7: FF 90 F0 01 00 00        - call qword ptr [rax+000001F0]
+BossController:updateBars+bd: E9 24 00 00 00           - jmp BossController:updateBars+e6
+BossController:updateBars+c2: 48 8B 46 38              - mov rax,[rsi+38]
+}
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>435</ID>
+      <Description>"-&gt; Extra"</Description>
+      <Options moHideChildren="1"/>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>4080FF</Color>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>451</ID>
+          <Description>"Join Discord"</Description>
+          <LastState/>
+          <Color>8000FF</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$lua}
+shellExecute("https://discord.gg/n7QPrYn7p5")
+ 
+{$asm}
+[DISABLE]
+//code from here till the end of the code will be used to disable the cheat
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Comments>Info about this table:
+</Comments>
+  <LuaScript>local class = mono_findClass('','Character')
+local staticfield = mono_class_getStaticFieldAddress('',class)
+local hexString = string.format('0x%X', readPointer(staticfield));
+print(hexString)
+</LuaScript>
+</CheatTable>

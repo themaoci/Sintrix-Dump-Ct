@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>774</ID>
+      <Description>"Activate Trainer"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'ShopSim-Win64-Shipping.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>777</ID>
+          <Description>"Get Player"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+aobscanmodule(GetPlayer,ShopSim-Win64-Shipping.exe,4C 8B 11 89 44 24 30 48 C7)
+alloc(newmem,$1000,GetPlayer)
+registersymbol(LocalPlayerPtr)
+label(code return LocalPlayerPtr)
+
+newmem:
+mov [LocalPlayerPtr],rcx
+
+code:
+  mov r10,[rcx]
+  mov [rsp+30],eax
+  jmp return
+
+LocalPlayerPtr:
+dq
+
+GetPlayer:
+  jmp newmem
+  nop 2
+return:
+registersymbol(GetPlayer)
+
+[DISABLE]
+
+GetPlayer:
+  db 4C 8B 11 89 44 24 30
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>778</ID>
+              <Description>"Set Money"</Description>
+              <VariableType>Double</VariableType>
+              <Address>[LocalPlayerPtr]+30</Address>
+              <Offsets>
+                <Offset>B8</Offset>
+                <Offset>680</Offset>
+                <Offset>2E8</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>779</ID>
+              <Description>"Set Movement Speed"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[LocalPlayerPtr]+30</Address>
+              <Offsets>
+                <Offset>290</Offset>
+                <Offset>330</Offset>
+                <Offset>2E8</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>780</ID>
+              <Description>"Set Jump Height"</Description>
+              <VariableType>Float</VariableType>
+              <Address>[LocalPlayerPtr]+30</Address>
+              <Offsets>
+                <Offset>1A8</Offset>
+                <Offset>330</Offset>
+                <Offset>2E8</Offset>
+              </Offsets>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: ShopSim-Win64-Shipping.exe "</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

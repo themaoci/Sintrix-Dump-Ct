@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>452</ID>
+      <Description>"Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Death Must Die.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Death Must Die x SINTRIX";
+if not((MainForm.Caption):match("Death Must Die")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('Death Must Die | Build 18244176') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'Death Must Die | Build 18244176'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+getMainForm().Panel4.Visible = true;
+
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>14</ID>
+          <Description>"Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>488</ID>
+              <Description>"Infinite Banish/Reroll/Alteration"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+Death.Run.UserInterface.Rewards.GUI_RewardFudgeButton:UpdateCount:
+db C3
+//Send@FearlessRevolution
+[DISABLE]
+Death.Run.UserInterface.Rewards.GUI_RewardFudgeButton:UpdateCount:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>472</ID>
+              <Description>"Enable Player Modifiers"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>define(address,Death.Run.Behaviours.Players.PlayerInteraction:FixedUpdate+c)
+define(bytes,48 8B F1 48 8D AD 00 00 00 00)
+
+[ENABLE]
+//Send@FearlessRevolution
+assert(address,bytes)
+alloc(newmem,$1000,Death.Run.Behaviours.Players.PlayerInteraction:FixedUpdate+c)
+registersymbol(pdptr)
+label(code return pdptr)
+
+newmem:
+mov [pdptr],rcx
+
+code:
+  mov rsi,rcx
+  lea rbp,[rbp+00000000]
+  jmp return
+
+pdptr:
+dq 0
+
+address:
+  jmp newmem
+  nop 5
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>478</ID>
+                  <Description>"Toggle God Mode (On/Off)"</Description>
+                  <DropDownList ReadOnly="1" DescriptionOnly="1" DisplayValueAsItem="1">0:Off
+1:On
+</DropDownList>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>[pdptr]+28</Address>
+                  <Offsets>
+                    <Offset>118</Offset>
+                    <Offset>18</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>479</ID>
+                      <Description>"Player Health"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Float</VariableType>
+                      <Address>[pdptr]+28</Address>
+                      <Offsets>
+                        <Offset>10</Offset>
+                        <Offset>80</Offset>
+                        <Offset>90</Offset>
+                      </Offsets>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>475</ID>
+                  <Description>"Set EXP Gain Multiplier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>[pdptr]+28</Address>
+                  <Offsets>
+                    <Offset>48</Offset>
+                    <Offset>98</Offset>
+                  </Offsets>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>464</ID>
+              <Description>"Disable Enemy Attacks"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution
+[ENABLE]
+Death.Run.Behaviours.AI.AiNode_Melee:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_Missile:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_Laser:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_Curse:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_Missile:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_Throw:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_Dash:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_ApproachJump:TryAim:
+db C3
+Death.Run.Behaviours.AI.AiNode_SummonOnPlayer:TryAim:
+db C3
+
+[DISABLE]
+Death.Run.Behaviours.AI.AiNode_Melee:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_Missile:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_Laser:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_Curse:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_Missile:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_Throw:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_Dash:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_ApproachJump:TryAim:
+db 55
+Death.Run.Behaviours.AI.AiNode_SummonOnPlayer:TryAim:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>467</ID>
+              <Description>"Enable Gold Drop Modifier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution
+define(address,Death.Run.Behaviours.Objects.Gold:SetPosition+c)
+define(bytes,48 8B F1 48 89 55 F0)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Death.Run.Behaviours.Objects.Gold:SetPosition+c)
+registersymbol(gamnt)
+label(code return gamnt)
+
+newmem:
+push r13
+mov r13,[gamnt]
+mov [rcx+40],r13
+
+code:
+  pop r13
+  mov rsi,rcx
+  mov [rbp-10],rdx
+  jmp return
+
+gamnt:
+dd #1000
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>468</ID>
+                  <Description>"Set Gold Gained Amount"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>gamnt</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>489</ID>
+              <Description>"Max Attack Speed"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+//Send@FearlessRevolution|Sintrix
+aobscanregion(AttackSpeed,Death.Run.Behaviours.Abilities.Actives.Attack_Melee+Action:Prepare+80,Death.Run.Behaviours.Abilities.Actives.Attack_Melee+Action:Prepare+f8,F3 41 0F 11 6D 4C 48)
+alloc(newmem,$1000,AttackSpeed)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm5,[atk]
+  movss [r13+4C],xmm5
+  jmp return
+
+atk:
+dd (float)0.3308053911
+
+AttackSpeed:
+  jmp newmem
+  nop
+return:
+registersymbol(AttackSpeed)
+
+[DISABLE]
+
+AttackSpeed:
+  db F3 41 0F 11 6D 4C
+//Send@FearlessRevolution|Sintrix
+unregistersymbol(A*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>471</ID>
+              <Description>"Increased Attack Range With Auto Attack"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@FearlessRevolution
+define(address,Death.Run.Behaviours.Players.AutoAim:GetAttackRange+1c)
+define(bytes,48 8B F9 48 8B F2)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Death.Run.Behaviours.Players.AutoAim:GetAttackRange+1c)
+label(code return)
+
+newmem:
+mov [rcx+1C],(float)9999999999999
+mov [rcx+20],(float)9999999999999
+
+code:
+  mov rdi,rcx
+  mov rsi,rdx
+  jmp return
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author: Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Death Must Die.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 18244176"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>457</ID>
+      <Description>"✔ Verify Game Build"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://steamdb.info/app/2334730/patchnotes/")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Join Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+
+</CheatTable>

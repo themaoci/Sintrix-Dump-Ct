@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>44</ID>
+      <Description>"Enable"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'IdleTale.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Idle Tale v1.0inDev";
+if not((MainForm.Caption):match("Idle Tale")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('Sintrix / Build 16025242') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'Sintrix / Build 16025242'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+{$Lua}
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,false);
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>22</ID>
+          <Description>"Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>1</ID>
+              <Description>"One Hit Kill"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanregion(enemyhp,EnemyManager:updateEnemyHP,EnemyManager:updateEnemyHP+43,488B??F2??????????????66??????66??????0F86)
+alloc(newmem,$1000,enemyhp)
+label(code return)
+
+newmem:
+push rbx
+mov rbx,(double)0
+mov [rcx+80],rbx
+pop rbx
+
+code:
+  mov rsi,rcx
+  movsd xmm0,[rsi+00000080]
+  jmp return
+
+enemyhp:
+  jmp newmem
+  nop 6
+return:
+registersymbol(enemyhp)
+
+[DISABLE]
+
+enemyhp:
+  db 48 8B F1 F2 0F 10 86 80 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>19</ID>
+              <Description>"Infinite Energy"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanregion(energy,DataManager:Update+26a,DataManager:Update+2de,F2??????????????E9????????488B????F2??????????????488B)
+alloc(newmem,$1000,energy)
+label(code return)
+
+newmem:
+
+code:
+  movsd xmm0,[rax+1A8]
+  movsd [rax+000001A0],xmm0
+  jmp return
+
+energy:
+  jmp newmem
+  nop 3
+return:
+registersymbol(energy)
+
+[DISABLE]
+
+energy:
+  db F2 0F 11 80 A0 01 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>11</ID>
+              <Description>"Grab Game Data"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanregion(datamanager,DataManager:Update,DataManager:Update+50,488B??F3????????F3??????F2????????90)
+alloc(newmem,$1000,datamanager)
+label(code return data)
+
+newmem:
+mov [data],rcx
+
+code:
+  mov rsi,rcx
+  movss xmm0,[rsi+70]
+  jmp return
+
+data:
+dq 0
+
+datamanager:
+  jmp newmem
+  nop 3
+return:
+registersymbol(datamanager)
+registersymbol(data)
+[DISABLE]
+
+datamanager:
+  db 48 8B F1 F3 0F 10 46 70
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>13</ID>
+                  <Description>"Set Gold"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>E0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>16</ID>
+                  <Description>"Set XP Multiplier"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>140</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>12</ID>
+                  <Description>"Set Damage Multiplier"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>A0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>14</ID>
+                  <Description>"Set Gold Multiplier"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>110</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>15</ID>
+                  <Description>"Set Gold Drop Multiplier"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>118</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>20</ID>
+                  <Description>"Set Glory Gained Multiplier"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>1D0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>21</ID>
+                  <Description>"Set Glory Points"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>1D8</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>17</ID>
+                  <Description>"Set GPS Multiplier"</Description>
+                  <VariableType>Double</VariableType>
+                  <Address>[data]+20</Address>
+                  <Offsets>
+                    <Offset>128</Offset>
+                  </Offsets>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>5</ID>
+              <Description>"Enable Enemy Gold Drop Modifier"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanregion(goldrop,Controller:attack+2ae6,Controller:attack+2b93,F2??????????????48B8????????????????488B??488B????F2??????????????F2??????F2??????F2??????488D??????90)
+alloc(newmem,$1000,goldrop)
+label(code return)
+
+newmem:
+
+code:
+  movsd xmm2,[setgold]
+  jmp return
+
+setgold:
+dq (double)6
+
+goldrop:
+  jmp newmem
+  nop 3
+return:
+registersymbol(goldrop)
+registersymbol(setgold)
+[DISABLE]
+
+goldrop:
+  db F2 0F 10 90 A8 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>6</ID>
+                  <Description>"Set Gold Drop Amount"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Double</VariableType>
+                  <Address>setgold</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>7</ID>
+              <Description>"Enable Enemy Experience Modifier"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanregion(xpmod,Controller:attack+2b86,Controller:attack+2bf5,F2??????????????488B??41B8????????F2)
+alloc(newmem,$1000,xpmod)
+label(code return xp)
+
+newmem:
+
+code:
+  movsd xmm0,[xp]
+  jmp return
+
+xp:
+dq (double)1
+
+xpmod:
+  jmp newmem
+  nop 3
+return:
+registersymbol(xpmod)
+registersymbol(xp)
+[DISABLE]
+
+xpmod:
+  db F2 0F 10 81 B0 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>8</ID>
+                  <Description>"Set Amount Of Experience Gained"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Double</VariableType>
+                  <Address>xp</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>9</ID>
+              <Description>"Enable Enemy Glory Modifier"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+aobscanregion(glory,Controller:attack+2bb8,Controller:attack+2c38,F2??????????????488B??F2??????83????488D)
+alloc(newmem,$1000,glory)
+label(code return setglory)
+
+newmem:
+
+code:
+  movsd xmm0,[setglory]
+  jmp return
+
+setglory:
+dq (double)0.13
+
+glory:
+  jmp newmem
+  nop 3
+return:
+registersymbol(glory)
+registersymbol(setglory)
+[DISABLE]
+
+glory:
+  db F2 0F 10 81 B8 00 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>10</ID>
+                  <Description>"Set Amount Of Glory Gained"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Double</VariableType>
+                  <Address>setglory</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>67</ID>
+      <Description>"Join our Discord server for updates, tables, and more!"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <CheatCodes>
+    <CodeEntry>
+      <Description>Change of movsd [rax+000000E0],xmm0</Description>
+      <AddressString>1B3EC492DD0</AddressString>
+      <Before>
+        <Byte>D8</Byte>
+        <Byte>F2</Byte>
+        <Byte>0F</Byte>
+        <Byte>5C</Byte>
+        <Byte>C1</Byte>
+      </Before>
+      <Actual>
+        <Byte>F2</Byte>
+        <Byte>0F</Byte>
+        <Byte>11</Byte>
+        <Byte>80</Byte>
+        <Byte>E0</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>48</Byte>
+        <Byte>B8</Byte>
+        <Byte>40</Byte>
+        <Byte>29</Byte>
+        <Byte>68</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of subsd xmm0,xmm1</Description>
+      <AddressString>1B3EC492DCC</AddressString>
+      <Before>
+        <Byte>F2</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>45</Byte>
+        <Byte>D8</Byte>
+      </Before>
+      <Actual>
+        <Byte>F2</Byte>
+        <Byte>0F</Byte>
+        <Byte>5C</Byte>
+        <Byte>C1</Byte>
+      </Actual>
+      <After>
+        <Byte>F2</Byte>
+        <Byte>0F</Byte>
+        <Byte>11</Byte>
+        <Byte>80</Byte>
+        <Byte>E0</Byte>
+      </After>
+    </CodeEntry>
+  </CheatCodes>
+  <UserdefinedSymbols/>
+</CheatTable>

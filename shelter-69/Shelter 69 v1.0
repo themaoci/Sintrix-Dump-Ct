@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>104</ID>
+      <Description>"Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Shelter69.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Shelter 69 v1.0 by Sintrix";
+if not((MainForm.Caption):match("Shelter 69")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>769</ID>
+          <Description>"Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>30</ID>
+              <Description>"🞂 Scripts"</Description>
+              <Options moHideChildren="1"/>
+              <GroupHeader>1</GroupHeader>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>26</ID>
+                  <Description>"🞂 Powerful Champions (Important Instructions)"</Description>
+                  <Options moHideChildren="1"/>
+                  <GroupHeader>1</GroupHeader>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>25</ID>
+                      <Description>"🞂 Note: Open 'Champions' Menu -&gt; Close Menu -&gt; Enable Script -&gt; Open 'Champions' Menu Again"</Description>
+                      <Options moHideChildren="1"/>
+                      <GroupHeader>1</GroupHeader>
+                      <CheatEntries>
+                        <CheatEntry>
+                          <ID>8</ID>
+                          <Description>"Enable Powerful Champions"</Description>
+                          <VariableType>Auto Assembler Script</VariableType>
+                          <AssemblerScript>//Send@Sintrix
+define(address,Core.Gameplay.Info.ChampionInfo:get_ChampionData+10)
+define(bytes,48 8B F1 48 8B 46 60)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Core.Gameplay.Info.ChampionInfo:get_ChampionData+10)
+label(code return)
+
+newmem:
+push rcx
+mov rcx,[rcx+60]
+mov rcx,[rcx+60]
+mov [rcx+10],(float)999999999
+mov [rcx+14],(float)999999999
+mov [rcx+18],(float)999999999
+mov [rcx+1C],(float)999999999
+mov [rcx+20],(float)10000000
+mov [rcx+38],(float)999999999
+mov [rcx+3C],(float)9999999999
+
+code:
+  pop rcx
+  mov rsi,rcx
+  mov rax,[rsi+60]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+                        </CheatEntry>
+                      </CheatEntries>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>28</ID>
+                  <Description>"🞂 Enable Time Multiplier"</Description>
+                  <Options moHideChildren="1"/>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>//Send@Sintrix
+define(address,TimeUpdateSystem+&lt;UpdateActions&gt;d__32:MoveNext+2b7)
+define(bytes,F3 41 0F 10 57 58)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,TimeUpdateSystem+&lt;UpdateActions&gt;d__32:MoveNext+2b7)
+registersymbol(time)
+label(code return time)
+
+newmem:
+
+code:
+  movss xmm2,[time]//[r15+58]
+  jmp return
+
+time:
+dd (float)1
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>29</ID>
+                      <Description>"Set Time Multiplier"</Description>
+                      <ShowAsSigned>0</ShowAsSigned>
+                      <VariableType>Float</VariableType>
+                      <Address>time</Address>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>22</ID>
+                  <Description>"Instant Build"</Description>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>//Send@Sintrix
+define(address,Intermarum.Shelter.BuildingSystem.BuildData:set_FinishDate+c)
+define(bytes,48 8B F1 48 89 55 F0)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Intermarum.Shelter.BuildingSystem.BuildData:set_FinishDate+c)
+
+label(code)
+label(return)
+
+newmem:
+mov [rcx+30],#0
+mov [rcx+40],#0
+
+code:
+  mov rsi,rcx
+  mov [rbp-10],rdx
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>10</ID>
+                  <Description>"Instant Refill Energy (After Mission)"</Description>
+                  <VariableType>Auto Assembler Script</VariableType>
+                  <AssemblerScript>//Send@Sintrix
+define(address,Intermarum.Shelter.Energy.EnergyDataProvider:GetEnergyCurrencyTimerData+10)
+define(bytes,48 8B F1 48 8B 46 30)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,Intermarum.Shelter.Energy.EnergyDataProvider:GetEnergyCurrencyTimerData+10)
+label(code return)
+
+newmem:
+push rcx
+mov rcx,[rcx+30]
+mov [rcx+20],#0
+mov [rcx+28],#0
+
+code:
+  pop rcx
+  mov rsi,rcx
+  mov rax,[rsi+30]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Shelter69.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 16489058"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>457</ID>
+      <Description>"✔ Verify Game Build"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://steamdb.info/app/1905950/patchnotes/")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Sintrix Discord"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

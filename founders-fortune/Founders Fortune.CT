@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>49</ID>
+      <Description>"Initialize Mono"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>54</ID>
+          <Description>"Infinite Health"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,HumanAI:UpdateNeeds+27)
+define(bytes,48 8B F1 48 8D 6D 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,HumanAI:UpdateNeeds+27)
+label(code return)
+
+newmem:
+mov [rcx+278],(float)100
+
+code:
+  mov rsi,rcx
+  lea rbp,[rbp+00]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>3</ID>
+          <Description>"Infinite Stamina"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(humanai_energy,HumanAI:UpdateNeeds+527,HumanAI:UpdateNeeds+592,80 F3 0F 10 86 84 02 00 00)
+alloc(newmem,$1000,humanai_energy)
+label(code return)
+
+newmem:
+mov [rsi+0284],(float)100
+code:
+  movss xmm0,[rsi+00000284]
+  jmp return
+
+humanai_energy+01:
+  jmp newmem
+  nop 3
+return:
+registersymbol(humanai_energy)
+
+[DISABLE]
+
+humanai_energy+01:
+  db F3 0F 10 86 84 02 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>4</ID>
+          <Description>"Infinite Fun"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(humanai_fun,HumanAI:UpdateNeeds+386,HumanAI:UpdateNeeds+3db,F3 0F 10 86 80 02 00 00 F3 0F 5A C0 F2)
+alloc(newmem,$1000,humanai_fun)
+label(code return)
+
+newmem:
+mov [rsi+0280],(float)100
+code:
+  movss xmm0,[rsi+00000280]
+  jmp return
+
+humanai_fun:
+  jmp newmem
+  nop 3
+return:
+registersymbol(humanai_fun)
+
+[DISABLE]
+
+humanai_fun:
+  db F3 0F 10 86 80 02 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>5</ID>
+          <Description>"Always Full/No Hunger"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(humanai_hunger,HumanAI:UpdateNeeds+1e5,HumanAI:UpdateNeeds+24d,C9 F3 0F 10 86 7C 02 00 00)
+alloc(newmem,$1000,humanai_hunger)
+label(code return)
+
+newmem:
+mov [rsi+027C],(float)100
+code:
+  movss xmm0,[rsi+0000027C]
+  jmp return
+
+humanai_hunger+01:
+  jmp newmem
+  nop 3
+return:
+registersymbol(humanai_hunger)
+
+[DISABLE]
+
+humanai_hunger+01:
+  db F3 0F 10 86 7C 02 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>7</ID>
+          <Description>"Villagers Are Never Scared"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(humanai_scared,HumanAI:UpdateNeeds+6cb,HumanAI:UpdateNeeds+738,F3 0F 10 86 88 02 00 00 F3 0F 5A C0 F2 0F 11)
+alloc(newmem,$1000,humanai_scared)
+label(code return)
+
+newmem:
+mov [rsi+0288],(float)0
+
+code:
+  movss xmm0,[rsi+00000288]
+  jmp return
+
+humanai_scared:
+  jmp newmem
+  nop 3
+return:
+registersymbol(humanai_scared)
+
+[DISABLE]
+
+humanai_scared:
+  db F3 0F 10 86 88 02 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>9</ID>
+          <Description>"Disable Villager Aging"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(humanai_aging,HumanAI:UpdateAging+5f,HumanAI:UpdateAging+70,C4 F3 0F 10 86 A0 02 00 00)
+alloc(newmem,$1000,humanai_aging)
+label(code return)
+
+newmem:
+mov [rsi+02A0],(float)99
+code:
+  movss xmm0,[rsi+000002A0]
+  jmp return
+
+humanai_aging+01:
+  jmp newmem
+  nop 3
+return:
+registersymbol(humanai_aging)
+
+[DISABLE]
+
+humanai_aging+01:
+  db F3 0F 10 86 A0 02 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>16</ID>
+          <Description>"Easy Profession Leveling"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(progession_getprogress,Profession:GetExperienceProgress+8,Profession:GetExperienceProgress+16,F3 0F 10 40 24 F3 0F 5A C0 33)
+alloc(newmem,$1000,progession_getprogress)
+label(code return)
+
+newmem:
+mov [rax+24],(float)999999999
+
+code:
+  movss xmm0,[rax+24]
+  jmp return
+
+progession_getprogress:
+  jmp newmem
+return:
+registersymbol(progession_getprogress)
+
+[DISABLE]
+
+progession_getprogress:
+  db F3 0F 10 40 24
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>17</ID>
+          <Description>"Gatherable Resources Don't Deplete"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+[ENABLE]
+aobscanregion(infresourcepool,ResourceModule:Interact+80f,ResourceModule:Interact+821,FF C8 41 89 47 58 85 C0 0F 85 52)
+alloc(newmem,$1000,infresourcepool)
+label(code return)
+
+newmem:
+
+code:
+  //dec eax
+  mov [r15+58],eax
+  jmp return
+
+infresourcepool:
+  jmp newmem
+  nop
+return:
+registersymbol(infresourcepool)
+
+[DISABLE]
+
+infresourcepool:
+  db FF C8 41 89 47 58
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>53</ID>
+          <Description>"Easy Villager Satisfaction"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@FearlessRevolution|Sintrix
+define(address,WishManager:get_satisfactionPoints+b)
+define(bytes,48 63 40 30 48 83 C4 08)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,WishManager:get_satisfactionPoints+b)
+
+label(code)
+label(return)
+
+newmem:
+mov [rsi+30],#499
+jmp code
+
+code:
+  movsxd  rax,dword ptr [rax+30]
+  add rsp,08
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>32</ID>
+          <Description>"Custom Starting Resources (Enable, Start New Game, Exit To Main Menu, Edit Amounts, Start New Game)"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//Send@ModEngine
+[ENABLE]
+aobscanregion(startingresources,GameState:ResetResources+783,GameState:ResetResources+78d,4C 63 47 1C 48 8B C8)
+alloc(newmem,$1000,startingresources)
+registersymbol(starteramount)
+label(code return starteramount)
+
+newmem:
+mov [starteramount],rdi
+
+code:
+  movsxd  r8,dword ptr [rdi+1C]
+  mov rcx,rax
+  jmp return
+
+starteramount:
+dq 0
+
+startingresources:
+  jmp newmem
+  nop 2
+return:
+registersymbol(startingresources)
+
+[DISABLE]
+
+startingresources:
+  db 4C 63 47 1C 48 8B C8
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>33</ID>
+              <Description>"Set Wood Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+1C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>34</ID>
+              <Description>"Set Stone Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+20</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>35</ID>
+              <Description>"Set Iron Ore Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+24</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>36</ID>
+              <Description>"Set Crystal Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+28</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>37</ID>
+              <Description>"Set Healing Potion Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+2C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>38</ID>
+              <Description>"Set Medicine Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+30</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>39</ID>
+              <Description>"Set Cotton Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+34</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>40</ID>
+              <Description>"Set Cloth Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+38</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>41</ID>
+              <Description>"Set Coins Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+3C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>42</ID>
+              <Description>"Set Apple Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+40</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>43</ID>
+              <Description>"Set Tomato Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+44</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>44</ID>
+              <Description>"Set Potato Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+48</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>45</ID>
+              <Description>"Set Pumpkin Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+4C</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>46</ID>
+              <Description>"Set Strawberry Amount"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>[starteramount]+50</Address>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>461</ID>
+      <Description>"💥 Author:  Send"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: Founders Fortune.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 14486779"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>772</ID>
+      <Description>"✔ Table Version: 1.1"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Discord "</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+
+</CheatTable>

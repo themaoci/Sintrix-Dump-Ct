@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>452</ID>
+      <Description>"Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'Zombie Siege City.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Zombie Siege City v1.0";
+if not((MainForm.Caption):match("Zombie Siege City")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('Sintrix / Build 15604454') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'Sintrix / Build 15604454'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+function cycleFullCompact(sender,force)     local state = not(compactmenuitem.Caption == 'Compact View Mode'); if force~=nil then state = not force end; compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'; getMainForm().Splitter1.Visible = state; getMainForm().Panel4.Visible    = state; getMainForm().Panel5.Visible    = state; end; function addCompactMenu() if compactmenualreadyexists then return end; local parent = getMainForm().Menu.Items; compactmenuitem = createMenuItem(parent); parent.add(compactmenuitem); compactmenuitem.Caption = 'Compact View Mode'; compactmenuitem.OnClick = cycleFullCompact; compactmenualreadyexists = 'yes'; end; addCompactMenu(); cycleFullCompact(nil,true);
+
+getMainForm().Panel4.Visible = true;
+
+[DISABLE]
+{$Lua}
+cycleFullCompact(nil,false);
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>14</ID>
+          <Description>"Initialize Mono"</Description>
+          <Options moHideChildren="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+mono_initialize()
+LaunchMonoDataCollector()
+{$asm}
+
+
+[DISABLE]
+
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>9</ID>
+              <Description>"Super Damage"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,ZombieKiller.CPlayerWeaponDataManager:GetWeaponDamageForActualLevel+bf)
+define(bytes,F3 0F 10 40 7C)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,ZombieKiller.CPlayerWeaponDataManager:GetWeaponDamageForActualLevel+bf)
+label(code return)
+
+newmem:
+
+code:
+  mov [rax+7C],(float)999999999
+  movss xmm0,[rax+7C]
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>5</ID>
+              <Description>"Weak Enemies"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{ Game   : Zombie Siege City.exe
+  Version: 
+  Date   : 2024-11-12
+  Author : 19199
+
+  This script does blah blah blah
+}
+
+define(address,ZombieKiller.CEnemyBase:Update+f)
+define(bytes,48 8B F1 0F B6 86 B8 00 00 00 85 C0 0F 84 42 07 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+mov [rcx+94],#0
+code:
+  mov rsi,rcx
+  movzx eax,byte ptr [rsi+000000B8]
+  test eax,eax
+  je ZombieKiller.CEnemyBase:Update+763
+  jmp return
+
+address:
+  jmp far newmem
+  nop 4
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+  // mov rsi,rcx
+  // movzx eax,byte ptr [rsi+000000B8]
+  // test eax,eax
+  // je ZombieKiller.CEnemyBase:Update+763
+
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: ZombieKiller.CEnemyBase:Update+f
+
+201DA1D8BC4: 00 00                 - add [rax],al
+201DA1D8BC6: 00 00                 - add [rax],al
+201DA1D8BC8: 00 00                 - add [rax],al
+201DA1D8BCA: 00 00                 - add [rax],al
+201DA1D8BCC: 00 00                 - add [rax],al
+201DA1D8BCE: 00 00                 - add [rax],al
+ZombieKiller.CEnemyBase:Update: 55                    - push rbp
+ZombieKiller.CEnemyBase:Update+1: 48 8B EC              - mov rbp,rsp
+ZombieKiller.CEnemyBase:Update+4: 48 81 EC 80 00 00 00  - sub rsp,00000080
+ZombieKiller.CEnemyBase:Update+b: 48 89 75 F8           - mov [rbp-08],rsi
+// ---------- INJECTING HERE ----------
+ZombieKiller.CEnemyBase:Update+f: 48 8B F1              - mov rsi,rcx
+// ---------- DONE INJECTING  ----------
+ZombieKiller.CEnemyBase:Update+12: 0F B6 86 B8 00 00 00  - movzx eax,byte ptr [rsi+000000B8]
+ZombieKiller.CEnemyBase:Update+19: 85 C0                 - test eax,eax
+ZombieKiller.CEnemyBase:Update+1b: 0F 84 42 07 00 00     - je ZombieKiller.CEnemyBase:Update+763
+ZombieKiller.CEnemyBase:Update+21: 0F B6 86 1C 01 00 00  - movzx eax,byte ptr [rsi+0000011C]
+ZombieKiller.CEnemyBase:Update+28: 85 C0                 - test eax,eax
+ZombieKiller.CEnemyBase:Update+2a: 0F 85 33 07 00 00     - jne ZombieKiller.CEnemyBase:Update+763
+ZombieKiller.CEnemyBase:Update+30: 0F B6 86 1D 01 00 00  - movzx eax,byte ptr [rsi+0000011D]
+ZombieKiller.CEnemyBase:Update+37: 85 C0                 - test eax,eax
+ZombieKiller.CEnemyBase:Update+39: 0F 84 24 07 00 00     - je ZombieKiller.CEnemyBase:Update+763
+ZombieKiller.CEnemyBase:Update+3f: 48 8D AD 00 00 00 00  - lea rbp,[rbp+00000000]
+}
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>2</ID>
+              <Description>"No Reload"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+ZombieKiller.CFPSWeaponShooter:DecreaseCurrentAmmo:
+db C3
+
+[DISABLE]
+ZombieKiller.CFPSWeaponShooter:DecreaseCurrentAmmo:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>0</ID>
+              <Description>"No Spread"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,ZombieKiller.CFPSWeaponShooter:EffectsOfFiring+a4)
+define(bytes,F3 0F 11 6F 20)
+
+define(address2,ZombieKiller.CFPSWeaponShooter:EffectsOfFiring+6a)
+define(bytes2,F3 0F 10 41 54)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,ZombieKiller.CFPSWeaponShooter:EffectsOfFiring+a4)
+label(code return)
+
+newmem:
+
+code:
+  xorps xmm5,xmm5
+  movss [rdi+20],xmm5
+  jmp return
+
+address:
+  jmp newmem
+return:
+
+assert(address2,bytes2)
+alloc(newmem2,$1000,ZombieKiller.CFPSWeaponShooter:EffectsOfFiring+6a)
+label(code2 return2)
+
+newmem2:
+
+code2:
+  movss xmm0,[rcx+54]
+  xorps xmm0,xmm0
+  jmp return2
+
+address2:
+  jmp newmem2
+return2:
+
+[DISABLE]
+
+address:
+  db bytes
+
+address2:
+  db bytes2
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>11</ID>
+              <Description>"Burst Fire"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,ZombieKiller.CFPSWeaponShooter:Update+f)
+define(bytes,48 8B F1 48 8D 6D 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,ZombieKiller.CFPSWeaponShooter:Update+f)
+label(code return)
+
+newmem:
+push rcx
+mov rcx,[rcx+38]
+mov [rcx+B4],1
+mov [rcx+B8],#30
+
+code:
+  pop rcx
+  mov rsi,rcx
+  lea rbp,[rbp+00]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>454</ID>
+              <Description>"Coins Don't Decrease"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+ZombieKiller.CCoinsController:SpendCoins:
+db C3
+
+[DISABLE]
+ZombieKiller.CCoinsController:SpendCoins:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>13</ID>
+      <Description>"Extra"</Description>
+      <Options moHideChildren="1"/>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>453</ID>
+          <Description>"Send @ FearlessRevolution | Sintrix"</Description>
+          <GroupHeader>1</GroupHeader>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>12</ID>
+          <Description>"Join our discord server for support, updates, and more!"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>

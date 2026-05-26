@@ -1,0 +1,3368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>495</ID>
+      <Description>"→ Enable (Auto-Attach Game Process)"</Description>
+      <Options moHideChildren="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$Lua}
+if syntaxcheck then return end
+
+local process = 'IdleDragons.exe'
+OpenProcess(process);
+if process ~= process or (readInteger(process) == nil) then
+   error(ShowMessage("Failed To Attach To Process"))
+end
+
+
+--Set Window Title
+local title = "Idle Champions 1.3.0.4 by Sintrix";
+if not((MainForm.Caption):match("Idle Champions")) then
+MainForm.Caption = title..' ~ '..MainForm.Caption
+end
+
+--Credits
+if MainForm.lblSigned.Caption:match('Sintrix | Build 16933714 | Idle Champions of the Forgotten Realms') == nil then
+  local Main = MainForm.lblSigned
+  local MadeBy = createPanel(Main.Parent)
+
+
+  MadeBy.AutoSize = true
+  MadeBy.Anchors = '[akTop,akRight,akLeft]'
+  MadeBy.AnchorSideTop.Control = MadeBy.Parent
+  MadeBy.AnchorSideTop.Side = asrCenter
+  MadeBy.AnchorSideRight.Control = MainForm.CommentButton
+  MadeBy.AnchorSideRight.Side = asrLeft
+  MadeBy.AnchorSideLeft.Control = MainForm.advancedbutton
+  MadeBy.AnchorSideLeft.Side = asrRight
+
+  Main.Parent = MadeBy
+  Main.Visible = true
+  Main.Caption = 'Sintrix | Build 16933714 | Table Version: 1.3.0.4'
+  Main.Font.Size = 12
+  Main.Font.Style = '[fsBold]'
+  Main.Font.Quality = 'fqCleartypeNatural'
+  Main.AnchorSideTop.Control = MadeBy
+  Main.AnchorSideTop.Side = asrCenter
+  Main.AnchorSideLeft.Control = MadeBy
+  Main.AnchorSideLeft.Side = asrCenter
+end
+
+getMainForm().Panel4.Visible = true;
+{$asm}
+[DISABLE]
+
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>434</ID>
+          <Description>"→  Initialize Mono &amp; User Data (Required)"</Description>
+          <Options moHideChildren="1"/>
+          <Color>FF8000</Color>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$Lua}
+--dont run on syntaxcheck
+if syntaxcheck then return end
+
+-- setup monopipe
+if not monopipe then
+   if LaunchMonoDataCollector() == 0 then
+      ShowMessage('Failed To Launch Mono Data Collector')
+   end
+end
+
+--setting up values for table
+local class = mono_findClass('','UserData');
+local staticfield = mono_class_getStaticFieldAddress(mono_enumDomains()[1],class);
+local udataptr = readPointer(staticfield);
+local buffhandlerptr = readPointer(udataptr+0x28);
+
+registerSymbol('udataptr', udataptr)
+registerSymbol('buffhandlerptr', buffhandlerptr)
+
+udataptrstring = string.format("0x%X",udataptr)
+buffhandlerptrstring = string.format("0x%X",buffhandlerptr)
+
+
+{$asm}
+[DISABLE]
+{$lua}
+unregisterSymbol("udataptr")
+unregisterSymbol("buffhandlerptr")
+
+</AssemblerScript>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>6</ID>
+              <Description>"→ User Data"</Description>
+              <Options moHideChildren="1" moManualExpandCollapse="1"/>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>udataptr</Address>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>7</ID>
+                  <Description>"HeroHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+10</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>8</ID>
+                  <Description>"LootHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+18</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>9</ID>
+                  <Description>"ChestHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+20</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>10</ID>
+                  <Description>"BuffHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+28</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>11</ID>
+                  <Description>"StatHandler"</Description>
+                  <Options moManualExpandCollapse="1"/>
+                  <ShowAsHex>1</ShowAsHex>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <Color>FFFF00</Color>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+30</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>122</ID>
+                      <Description>"AdsWatched"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+55C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>123</ID>
+                      <Description>"heroChangedThisFrame"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+558</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>124</ID>
+                      <Description>"cachedSeasonChallengeBonus.value.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+550</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>125</ID>
+                      <Description>"cachedSeasonChallengeBonus.value.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+548</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>126</ID>
+                      <Description>"cachedSeasonChallengeBonus.hasValue"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+540</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>127</ID>
+                      <Description>"LastChangelogSeenTimestamp"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+53C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>128</ID>
+                      <Description>"LastNewsSeenTimestamp"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+538</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>129</ID>
+                      <Description>"ModronFlowBelowDecimals"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+534</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>130</ID>
+                      <Description>"ModronFlowToAllOutputsAtLeast"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>+530</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>131</ID>
+                      <Description>"ModronLowestFlowToOutput"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>+52C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>132</ID>
+                      <Description>"ModronHighestFlowToOutput"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>+528</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>133</ID>
+                      <Description>"ModronSupercharge250"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+525</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>134</ID>
+                      <Description>"ModronSuperchargeOutput"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+524</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>135</ID>
+                      <Description>"ModronCoreEveryOutputEpic"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+523</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>136</ID>
+                      <Description>"ModronCoreEveryOutput"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+522</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>137</ID>
+                      <Description>"ModronCoreTwoOutputs"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+521</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>138</ID>
+                      <Description>"ModronEpicOutput"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+520</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>139</ID>
+                      <Description>"ModronCoresUnlocked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+51C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>140</ID>
+                      <Description>"HighestModronCoreLevel"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+518</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>141</ID>
+                      <Description>"ModronBuffUses"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+514</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>142</ID>
+                      <Description>"EnabledAutomation"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+510</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>143</ID>
+                      <Description>"ChampionsActive"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+50C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>144</ID>
+                      <Description>"ModronCoreAssigned"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+508</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>145</ID>
+                      <Description>"NumUnlockedInstances"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+504</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>146</ID>
+                      <Description>"ModronBeta"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+500</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>147</ID>
+                      <Description>"EverSetAutoprogress"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+4FC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>148</ID>
+                      <Description>"CompletedAdventuresVariantsAndPatronVariantsC22"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4F8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>149</ID>
+                      <Description>"FamiliarsPlaced"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+4F0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>150</ID>
+                      <Description>"Level100BossQuickBeat"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4E8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>151</ID>
+                      <Description>"CrowsShot"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4E4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>152</ID>
+                      <Description>"FreePlaysCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4E0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>153</ID>
+                      <Description>"GoForTheEyesUsed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4DC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>154</ID>
+                      <Description>"PatronShopItemsPurchased"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4D8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>155</ID>
+                      <Description>"PatronHighestPerkLevelsUnlocked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4D4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>156</ID>
+                      <Description>"PatronHasCappedFreePlayCurrency"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4D0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>157</ID>
+                      <Description>"PatronCurrencyEarned.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+4C8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>158</ID>
+                      <Description>"PatronCurrencyEarned.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+4C0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>159</ID>
+                      <Description>"PatronInfluenceEarned.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+4B8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>160</ID>
+                      <Description>"PatronInfluenceEarned.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+4B0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>161</ID>
+                      <Description>"PatronUnlocked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4A8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>162</ID>
+                      <Description>"PatronFreePlaysCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4A4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>163</ID>
+                      <Description>"PatronUniqueVariantsCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4A0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>164</ID>
+                      <Description>"FeatsFoundInChests"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+49C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>165</ID>
+                      <Description>"FeatsPurchasedWithGems"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+498</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>166</ID>
+                      <Description>"HighestFeatsInFormation"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+494</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>167</ID>
+                      <Description>"FeatSlotsUnlocked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+490</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>168</ID>
+                      <Description>"&lt;HighestAreaCompletedOverAllCampaigns&gt;k__BackingField"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+48C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>169</ID>
+                      <Description>"TotalHeroesSentOnMissions"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+488</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>170</ID>
+                      <Description>"TotalHeroesInjured"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+484</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>171</ID>
+                      <Description>"MissionsSucceeded"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+480</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>172</ID>
+                      <Description>"MissionsCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+47C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>173</ID>
+                      <Description>"KruxNumStarfarersSpyglassTypes"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+478</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>174</ID>
+                      <Description>"FenPackItUp"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+470</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>175</ID>
+                      <Description>"ImoenFavoredExFoes"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+468</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>176</ID>
+                      <Description>"WardukeChaoticConclusion"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+464</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>177</ID>
+                      <Description>"VirgilTotalWeatherStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+460</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>178</ID>
+                      <Description>"KentSoulTrinketLevelSumCache.value"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+45C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>179</ID>
+                      <Description>"KentSoulTrinketLevelSumCache.hasValue"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+458</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>180</ID>
+                      <Description>"EgbertToAtoneOrNotToAtonePacked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+454</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>181</ID>
+                      <Description>"StronghearEventTokensCollected"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+450</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>182</ID>
+                      <Description>"PrestoModronComponentsCollected"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+44C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>183</ID>
+                      <Description>"DobEnemiesKilledWhileWallActive"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+448</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>184</ID>
+                      <Description>"DobDeposit"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+444</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>185</ID>
+                      <Description>"VoronikaForKoshmarr"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+440</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>186</ID>
+                      <Description>"ValentineCenterOfAttention"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+43C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>187</ID>
+                      <Description>"NaharaShocking"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+438</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>188</ID>
+                      <Description>"NaharasLostMemories"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+434</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>189</ID>
+                      <Description>"MerilwenAchieveMints"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+430</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>190</ID>
+                      <Description>"NordomImALittleModronShortAndStout"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+42C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>191</ID>
+                      <Description>"DAchievement"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+428</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>192</ID>
+                      <Description>"GazrickEvenThePlayingField"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+424</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>193</ID>
+                      <Description>"BlooshiMeetTheBlooshies"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+420</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>194</ID>
+                      <Description>"TatyanaIGuessWeFight"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+41C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>195</ID>
+                      <Description>"DesmondInTheMoodToBeQuiteRude"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+418</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>196</ID>
+                      <Description>"ViItchyTriggerFinger"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+414</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>197</ID>
+                      <Description>"ViMyWorkHereIsDone"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+410</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>198</ID>
+                      <Description>"RustMyGoldPiece"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+40C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>199</ID>
+                      <Description>"ViconiaHordeCreation"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+408</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>200</ID>
+                      <Description>"YorvenFeralBunny"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+404</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>201</ID>
+                      <Description>"XerophonMonsterMash"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+400</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>202</ID>
+                      <Description>"WiddleIsaidHURRY"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3FC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>203</ID>
+                      <Description>"BrigAllTimeMaxHypeStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3F8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>204</ID>
+                      <Description>"DhaniPaintTheTown"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3F4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>205</ID>
+                      <Description>"DhaniMonstersPainted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3F0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>206</ID>
+                      <Description>"NerdsAllOut"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3EC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>207</ID>
+                      <Description>"DeltaAchievement"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3E8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>208</ID>
+                      <Description>"SgtKnoxNeverwinterStrong"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3E4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>209</ID>
+                      <Description>"SeliseReadyForAnything"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3E0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>210</ID>
+                      <Description>"ShakaMakeEmGlow"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3DC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>211</ID>
+                      <Description>"MehenNoYoureGrumpy"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3D8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>212</ID>
+                      <Description>"OrkiraNobleSacrifice"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3D4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>213</ID>
+                      <Description>"ReyaChampionsOfZariel"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3D0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>214</ID>
+                      <Description>"UlkoriaWaterdeepDefenders"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3CC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>215</ID>
+                      <Description>"AzakeFarmersGottaFarm"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3C8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>216</ID>
+                      <Description>"HitchDaggersForDays"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3C4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>217</ID>
+                      <Description>"AlyndraGriffKnowsBest"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3C0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>218</ID>
+                      <Description>"OrishaBossKillsWithFlamingWings"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3BC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>219</ID>
+                      <Description>"HewmaanMaxAreas"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3B8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>220</ID>
+                      <Description>"TalinMonstersSlowed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3B4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>221</ID>
+                      <Description>"BaelothCelebrationExplosions"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3B0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>222</ID>
+                      <Description>"LuciusElementalAdeptExplosions"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3AC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>223</ID>
+                      <Description>"PenelopeMonstersSlowed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3A8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>224</ID>
+                      <Description>"TorogarZealotStacksLifetime"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3A4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>225</ID>
+                      <Description>"MelfBrokenRNGAreaCompletedCount"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+3A0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>226</ID>
+                      <Description>"MelfBrokenRNGLastAreaCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+39C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>227</ID>
+                      <Description>"MelfBrokenRNGLastSpeedyBuffIndex"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+398</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>228</ID>
+                      <Description>"NrakkStuns"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+394</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>229</ID>
+                      <Description>"StokiKiExplosionHits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+390</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>230</ID>
+                      <Description>"DrizztWhirlOfSteelKills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+38C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>231</ID>
+                      <Description>"EzmereldaThreatTracking"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+388</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>232</ID>
+                      <Description>"EzmereldaMasterTracker"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+384</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>233</ID>
+                      <Description>"LazaapzTotalPowerArmorConsumed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+380</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>234</ID>
+                      <Description>"OminArmyOfTymora"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+37C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>235</ID>
+                      <Description>"OminMaxSecondsAllTymora"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+378</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>236</ID>
+                      <Description>"BeadleGrimmGetSomeRest"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+374</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>237</ID>
+                      <Description>"BeadleGrimmLongRestRestingStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+370</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>238</ID>
+                      <Description>"BeadleGrimmLongRestActiveStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+36C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>239</ID>
+                      <Description>"BeadleGrimmActiveIndex"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+368</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>240</ID>
+                      <Description>"FreelyEveryoneLuckyAreas"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+364</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>241</ID>
+                      <Description>"NovaSamplesCollected"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+360</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>242</ID>
+                      <Description>"JaheiraLingeringAnger"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+35C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>243</ID>
+                      <Description>"JaheiraLongTimeComing"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+358</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>244</ID>
+                      <Description>"KrydleReturnToBaldursGate"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+354</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>245</ID>
+                      <Description>"BrivAreasSkipped"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+350</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>246</ID>
+                      <Description>"BrivSprintStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+34C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>247</ID>
+                      <Description>"BrivSteelbonesStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+348</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>248</ID>
+                      <Description>"BrivDivinePatience"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+344</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>249</ID>
+                      <Description>"SisaspiaSupremeSpores"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+340</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>250</ID>
+                      <Description>"HavilarFeelingImpish"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+33C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>251</ID>
+                      <Description>"WellWorthIt"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+338</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>252</ID>
+                      <Description>"TotalPaidUpFrontGold.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+330</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>253</ID>
+                      <Description>"TotalPaidUpFrontGold.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+328</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>254</ID>
+                      <Description>"DragonbaitSmellOVision"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+320</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>255</ID>
+                      <Description>"ArtemisOneUppedAttacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+31C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>256</ID>
+                      <Description>"KrullEnemyKilledWithMaxPlagues"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+318</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>257</ID>
+                      <Description>"SentryResolutionTriggers"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+314</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>258</ID>
+                      <Description>"AvrenAdjacentMirrors"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+310</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>259</ID>
+                      <Description>"ThibbledorfMaxedStacksTime"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+30C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>260</ID>
+                      <Description>"TurielStacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+308</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>261</ID>
+                      <Description>"JimBoxedEnemies"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+304</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>262</ID>
+                      <Description>"ShandieDashAreas"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+300</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>263</ID>
+                      <Description>"WalnutPenPawsMaxedTime"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>+2FC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>264</ID>
+                      <Description>"KorthLetsGetDownToBusiness"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2F8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>265</ID>
+                      <Description>"KorthRapidStrikesTriggered"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2F4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>266</ID>
+                      <Description>"TotalQillekUltimateHits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2F0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>267</ID>
+                      <Description>"SpurtUltimatesUsed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2EC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>268</ID>
+                      <Description>"AilaElectrifiedEnemies"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2E8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>269</ID>
+                      <Description>"RosieDeflectedAttacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2E4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>270</ID>
+                      <Description>"BlackViperTotalGems"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2E0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>271</ID>
+                      <Description>"PaultinUltimateBossStacks"</Description>
+                      <VariableType>Float</VariableType>
+                      <Address>+2DC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>272</ID>
+                      <Description>"TotalKthrissUltimateKills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2D8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>273</ID>
+                      <Description>"NerysTotalHealing"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+2D0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>274</ID>
+                      <Description>"WardenHexedMonsters"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2CC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>275</ID>
+                      <Description>"VlahnyaMaxedStacks"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+2C8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>276</ID>
+                      <Description>"DonaarCommandStuns"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2C4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>277</ID>
+                      <Description>"FaridehHellishRebukeKills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2C0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>278</ID>
+                      <Description>"WulfgarStuns"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2BC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>279</ID>
+                      <Description>"IshiMulticulturalLeadership"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+2B8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>280</ID>
+                      <Description>"XanderConsecutiveHits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2B4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>281</ID>
+                      <Description>"DiathConsecutiveHits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2B0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>282</ID>
+                      <Description>"DeekinPacingSeconds"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2AC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>283</ID>
+                      <Description>"BinwinExtraAttacks"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2A8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>284</ID>
+                      <Description>"EvelynUltTrampled"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2A4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>285</ID>
+                      <Description>"CattiBrieConsecutiveCrits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+2A0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>286</ID>
+                      <Description>"NrakkFinishHim"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+29D</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>287</ID>
+                      <Description>"StrixSaveTheDay"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+29C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>288</ID>
+                      <Description>"MostZorbuCrossbowHits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+298</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>289</ID>
+                      <Description>"BirdsongTempoMaxSeconds"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+294</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>290</ID>
+                      <Description>"RegisSpecializations"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+290</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>291</ID>
+                      <Description>"RegisBackMagic"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+28D</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>292</ID>
+                      <Description>"RegisFrontMagic"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+28C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>293</ID>
+                      <Description>"RegisBackRanged"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+28B</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>294</ID>
+                      <Description>"RegisFrontRanged"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+28A</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>295</ID>
+                      <Description>"RegisBackMelee"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+289</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>296</ID>
+                      <Description>"RegisFrontMelee"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+288</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>297</ID>
+                      <Description>"BarrowinTotalHealing"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+280</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>298</ID>
+                      <Description>"BarrowinTotalShield"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+278</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>299</ID>
+                      <Description>"Area175GrommaSpecC"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+272</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>300</ID>
+                      <Description>"Area175GrommaSpecB"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+271</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>301</ID>
+                      <Description>"Area175GrommaSpecA"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+270</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>302</ID>
+                      <Description>"KrondCantrip3Kills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+26C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>303</ID>
+                      <Description>"KrondCantrip2Kills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+268</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>304</ID>
+                      <Description>"KrondCantrip1Kills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+264</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>305</ID>
+                      <Description>"CrusadersRecruited"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+260</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>306</ID>
+                      <Description>"HighestMultiLevelTalentsMaxed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+25C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>307</ID>
+                      <Description>"HighestTalentLevelsPurchased"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+258</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>308</ID>
+                      <Description>"MultiLevelTalentsMaxed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+254</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>309</ID>
+                      <Description>"TalentRespecsDone"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+250</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>310</ID>
+                      <Description>"TalentLevelsPurchased"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+24C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>311</ID>
+                      <Description>"LocalDeviceInstallTime"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+248</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>312</ID>
+                      <Description>"HighestDPSEver.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+240</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>313</ID>
+                      <Description>"HighestDPSEver.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+238</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>314</ID>
+                      <Description>"HighestPercentDPSFromFemales"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+230</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>315</ID>
+                      <Description>"VerifiedLootStats"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+22D</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>316</ID>
+                      <Description>"MobileRateUsProtipSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+22C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>317</ID>
+                      <Description>"AdBonusProtipSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+22B</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>318</ID>
+                      <Description>"SwappingProtipSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+22A</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>319</ID>
+                      <Description>"RateUsProtipSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+229</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>320</ID>
+                      <Description>"CreditsSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+228</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>321</ID>
+                      <Description>"WalkAwayProtipSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+227</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>322</ID>
+                      <Description>"ForcedTutorialDone"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+226</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>323</ID>
+                      <Description>"BuffInventoryShown"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+225</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>324</ID>
+                      <Description>"AbilityBarShown"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+224</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>325</ID>
+                      <Description>"HighestHeroUnlockedEver"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+220</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>326</ID>
+                      <Description>"BenchProtipSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+21D</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>327</ID>
+                      <Description>"TutorialSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+21C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>328</ID>
+                      <Description>"RecoveriesTotal"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+218</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>329</ID>
+                      <Description>"RecoveriesBoss"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+214</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>330</ID>
+                      <Description>"RecoveriesNormal"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+210</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>331</ID>
+                      <Description>"TotalDefeats"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+20C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>332</ID>
+                      <Description>"BossDefeatsOnHighestLevel"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+208</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>333</ID>
+                      <Description>"BossDefeats"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+204</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>334</ID>
+                      <Description>"NormalDefeats"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+200</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>335</ID>
+                      <Description>"NumHeroesBenched"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1FC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>336</ID>
+                      <Description>"ChampionsFullyEquipped"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1F8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>337</ID>
+                      <Description>"RareGenericChestsBoughtPremium"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+1F0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>338</ID>
+                      <Description>"RareChestsBoughtPremium"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+1E8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>339</ID>
+                      <Description>"TreasureChestsOpened"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+1E0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>340</ID>
+                      <Description>"EpicLootGained"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1DC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>341</ID>
+                      <Description>"RareLootGained"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1D8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>342</ID>
+                      <Description>"UncommonLootGained"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1D4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>343</ID>
+                      <Description>"CommonLootGained"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1D0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>344</ID>
+                      <Description>"LootGained"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1CC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>345</ID>
+                      <Description>"NumShinyGearObtained"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1C8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>346</ID>
+                      <Description>"HighestGearLevel"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+1C0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>347</ID>
+                      <Description>"XaryxisAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1BC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>348</ID>
+                      <Description>"WitchlightAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1B8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>349</ID>
+                      <Description>"IcewindDaleAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1B4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>350</ID>
+                      <Description>"AvernusAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1B0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>351</ID>
+                      <Description>"DragonHeistAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1AC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>352</ID>
+                      <Description>"TOAAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1A8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>353</ID>
+                      <Description>"UniqueVariantsCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1A4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>354</ID>
+                      <Description>"UniqueAdventuresCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+1A0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>355</ID>
+                      <Description>"BossesKilledWithKiStrikeActive"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+19C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>356</ID>
+                      <Description>"HighharvestideVariantsCompleted"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+198</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>357</ID>
+                      <Description>"BanditsHarvestHighestArea"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+194</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>358</ID>
+                      <Description>"CorazonBringTheHeat"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+190</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>359</ID>
+                      <Description>"PrudenceKillsWithGlee"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+18C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>360</ID>
+                      <Description>"HighestDhadiusOrbStack"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+188</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>361</ID>
+                      <Description>"ArkhanFireBreathUses"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+184</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>362</ID>
+                      <Description>"ArkhanFireBreathHits"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+180</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>363</ID>
+                      <Description>"UnlockJamilahBeforeArea50"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+17C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>364</ID>
+                      <Description>"TyrilShieldingFury"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+178</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>365</ID>
+                      <Description>"TyrilShieldingBiteAmount.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+170</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>366</ID>
+                      <Description>"TyrilShieldingBiteAmount.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+168</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>367</ID>
+                      <Description>"MakosDarkLuckGold.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+160</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>368</ID>
+                      <Description>"MakosDarkLuckGold.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+158</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>369</ID>
+                      <Description>"DelinaBurnBoss"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+154</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>370</ID>
+                      <Description>"MinscUltimateKills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+150</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>371</ID>
+                      <Description>"AsharraBonds"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+14C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>372</ID>
+                      <Description>"AsharraBondExotic"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+14A</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>373</ID>
+                      <Description>"AsharraBondElf"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+149</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>374</ID>
+                      <Description>"AsharraBondHuman"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+148</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>375</ID>
+                      <Description>"CalliopeTotalShieldTH"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+140</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>376</ID>
+                      <Description>"CalliopeTotalShield"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+138</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>377</ID>
+                      <Description>"JarlaxleBothAbilities"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+130</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>378</ID>
+                      <Description>"NayeliDamageTakenTH"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+128</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>379</ID>
+                      <Description>"NayeliDamageTaken"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+120</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>380</ID>
+                      <Description>"CelesteTotalHealingTH"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+118</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>381</ID>
+                      <Description>"CelesteTotalHealing"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+110</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>382</ID>
+                      <Description>"Clicks.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+108</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>383</ID>
+                      <Description>"Clicks.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+100</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>384</ID>
+                      <Description>"CommunityChampion"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+F8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>385</ID>
+                      <Description>"MostHeroesUnlocked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+F4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>386</ID>
+                      <Description>"TotalHeroLevels"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+F0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>387</ID>
+                      <Description>"GoldGainedOnPreviousResets.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+E8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>388</ID>
+                      <Description>"GoldGainedOnPreviousResets.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+E0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>389</ID>
+                      <Description>"HeroesKilled"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+DC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>390</ID>
+                      <Description>"BossKills"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+D8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>391</ID>
+                      <Description>"MonsterKills"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+D0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>392</ID>
+                      <Description>"HighestGoldHoardedEver.Exponent"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+C8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>393</ID>
+                      <Description>"HighestGoldHoardedEver.SignificandBits"</Description>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+C0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>394</ID>
+                      <Description>"AchievementsUnlocked"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+B8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>395</ID>
+                      <Description>"AutomaticResets"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+B4</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>396</ID>
+                      <Description>"Resets"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+B0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>397</ID>
+                      <Description>"ChatPopupSeen"</Description>
+                      <VariableType>Byte</VariableType>
+                      <Address>+AC</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>398</ID>
+                      <Description>"SecondsPlayed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+A8</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>399</ID>
+                      <Description>"sessionPlayTimeCounter"</Description>
+                      <VariableType>Double</VariableType>
+                      <Address>+A0</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>400</ID>
+                      <Description>"HighestFreeplayByCampaignState"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+98</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>401</ID>
+                      <Description>"lastSavedStats"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+90</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>402</ID>
+                      <Description>"CachedBonusSeasonChallengeProgress"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+88</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>403</ID>
+                      <Description>"ServerStats"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+80</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>404</ID>
+                      <Description>"ContributedInstanceIdForChallengeStatByChallengeStatKey"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+78</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>405</ID>
+                      <Description>"CompletedAdventuresVariantsAndPatronVariantsByCampaignID"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+70</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>406</ID>
+                      <Description>"numPatronVariantsCompletedByPatronId"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+68</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>407</ID>
+                      <Description>"numVariantAdventuresCompletedByAdventure"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+60</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>408</ID>
+                      <Description>"DEPRECATED_highestFreePlayAreaByCampaign"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+58</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>409</ID>
+                      <Description>"ChestsOpenedByType"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+50</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>410</ID>
+                      <Description>"HighestAreasByAdventure"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+48</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>411</ID>
+                      <Description>"KruxStarfarersSpyglassTypes"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+40</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>412</ID>
+                      <Description>"KentSoulTrinketLevelByCampaignId"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+38</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>413</ID>
+                      <Description>"ZorbuLifelongEnemies"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+30</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>414</ID>
+                      <Description>"krydleReturnToBaldursGateChampions"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+28</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>415</ID>
+                      <Description>"ForcedWinCounter"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+20</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>416</ID>
+                      <Description>"HighestChampionLevels"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+18</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>417</ID>
+                      <Description>"parentUser"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+10</Address>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>12</ID>
+                  <Description>"SaleHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+38</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>13</ID>
+                  <Description>"SpecialEvents"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+40</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>14</ID>
+                  <Description>"PromotionHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+48</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>15</ID>
+                  <Description>"AchievementHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+50</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>16</ID>
+                  <Description>"AnalyticsHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+58</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>17</ID>
+                  <Description>"PackageDealsHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+60</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>18</ID>
+                  <Description>"ResetUpgradeHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+68</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>19</ID>
+                  <Description>"ServerDataHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+70</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>20</ID>
+                  <Description>"ResetCurrencyHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+78</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>21</ID>
+                  <Description>"ReferralHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+80</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>22</ID>
+                  <Description>"MarketingPromoHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+88</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>23</ID>
+                  <Description>"FamiliarHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+90</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>24</ID>
+                  <Description>"ExternalAchievementHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+98</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>25</ID>
+                  <Description>"TimeGateHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+A0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>26</ID>
+                  <Description>"DynamicDialogHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+A8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>27</ID>
+                  <Description>"ChallengeHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+B0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>28</ID>
+                  <Description>"FeatHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+B8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>29</ID>
+                  <Description>"PatronHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+C0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>30</ID>
+                  <Description>"ABTestHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+C8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>31</ID>
+                  <Description>"FlashSaleHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+D0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>32</ID>
+                  <Description>"ModronHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+D8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>33</ID>
+                  <Description>"ClickSkinHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+E0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>34</ID>
+                  <Description>"StreamHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+E8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>35</ID>
+                  <Description>"MusicHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+F0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>36</ID>
+                  <Description>"TrialsHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+F8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>37</ID>
+                  <Description>"LegendaryHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+100</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>38</ID>
+                  <Description>"ShopHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+108</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>39</ID>
+                  <Description>"RedistributeHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+110</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>40</ID>
+                  <Description>"SeasonsHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+118</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>41</ID>
+                  <Description>"TrackedChallengeHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+120</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>42</ID>
+                  <Description>"SaveHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+128</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>43</ID>
+                  <Description>"CompletionHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+130</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>44</ID>
+                  <Description>"EventsHandler"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+138</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>45</ID>
+                  <Description>"DailyLoginHandler"</Description>
+                  <Options moManualExpandCollapse="1"/>
+                  <ShowAsHex>1</ShowAsHex>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <Color>FFFF00</Color>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+140</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                  <CheatEntries>
+                    <CheatEntry>
+                      <ID>421</ID>
+                      <Description>"ConsoleMenuGraphicID"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+58</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>422</ID>
+                      <Description>"TopNotificationGraphicID"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+54</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>423</ID>
+                      <Description>"CurrentDay"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+50</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>424</ID>
+                      <Description>"PremiumRewardsClaimed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+4C</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>425</ID>
+                      <Description>"RewardsClaimed"</Description>
+                      <VariableType>4 Bytes</VariableType>
+                      <Address>+48</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>426</ID>
+                      <Description>"topNotification"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+40</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>427</ID>
+                      <Description>"PlusRewardsByDay"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+38</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>428</ID>
+                      <Description>"BaseRewardsByDay"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+30</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>429</ID>
+                      <Description>"RewardResetTime"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+28</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>430</ID>
+                      <Description>"NextClaimTime"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+20</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>431</ID>
+                      <Description>"PremiumExpireTime"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+18</Address>
+                    </CheatEntry>
+                    <CheatEntry>
+                      <ID>432</ID>
+                      <Description>"parentUser"</Description>
+                      <ShowAsHex>1</ShowAsHex>
+                      <VariableType>8 Bytes</VariableType>
+                      <Address>+10</Address>
+                    </CheatEntry>
+                  </CheatEntries>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>46</ID>
+                  <Description>"dataHandlers"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+148</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>47</ID>
+                  <Description>"EventDispatcher"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+150</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>48</ID>
+                  <Description>"UserID"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+158</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>49</ID>
+                  <Description>"UnlinkedUserID"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+160</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>50</ID>
+                  <Description>"NewsletterEmail"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+168</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>51</ID>
+                  <Description>"TwitchDetails"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+170</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>52</ID>
+                  <Description>"TwitchRewards"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+178</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>53</ID>
+                  <Description>"linkCode"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+180</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>54</ID>
+                  <Description>"dontShowKongMobileLinkKongIds"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+188</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>55</ID>
+                  <Description>"CompletedProtipTutorialStates"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+190</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>56</ID>
+                  <Description>"ResetFailSaveLog"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+198</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>57</ID>
+                  <Description>"LinkedAccounts"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1A0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>58</ID>
+                  <Description>"HighValueRewardTypes"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1A8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>59</ID>
+                  <Description>"GotCompletedAdventures"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1B0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>60</ID>
+                  <Description>"loadCallback"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1B8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>61</ID>
+                  <Description>"initializdCallback"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1C0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>62</ID>
+                  <Description>"savedActionsData"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1C8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>63</ID>
+                  <Description>"saveTimer"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1D0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>64</ID>
+                  <Description>"DLCCreditedOnLoad"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1D8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>65</ID>
+                  <Description>"&lt;ShopSpotlightData&gt;k__BackingField"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1E0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>66</ID>
+                  <Description>"&lt;LastData&gt;k__BackingField"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1E8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>67</ID>
+                  <Description>"&lt;CorruptedGemGraphicData&gt;k__BackingField"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1F0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>68</ID>
+                  <Description>"UserGameInstances"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+1F8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>69</ID>
+                  <Description>"PriorityInstance"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+200</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>70</ID>
+                  <Description>"UnseenChangeLog"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+208</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>71</ID>
+                  <Description>"userLoadActions"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+210</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>72</ID>
+                  <Description>"claimChestData"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+218</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>73</ID>
+                  <Description>"newsletterLinkCode"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+220</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>74</ID>
+                  <Description>"hideSavePopupTween"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+228</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>75</ID>
+                  <Description>"inventoryItems"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+230</Address>
+                  <Offsets>
+                    <Offset>0</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>76</ID>
+                  <Description>"switchingDialog"</Description>
+                  <ShowAsHex>1</ShowAsHex>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+238</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>77</ID>
+                  <Description>"handlersSetup"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+240</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>78</ID>
+                  <Description>"LastChangelogSeen"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+244</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>79</ID>
+                  <Description>"LastEventChestTypeID"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+248</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>80</ID>
+                  <Description>"LastNewsSeen"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+24C</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>81</ID>
+                  <Description>"SignedUpForNewsLetter"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+250</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>82</ID>
+                  <Description>"TimesNewsletterShown"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+254</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>83</ID>
+                  <Description>"LastNewsletterDialogShownTime"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+258</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>84</ID>
+                  <Description>"linkCodeTimeLeft"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+25C</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>85</ID>
+                  <Description>"linkCodeSet"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+260</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>86</ID>
+                  <Description>"DebugHeroHealth"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+264</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>87</ID>
+                  <Description>"DebugBlockedSlots"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+265</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>88</ID>
+                  <Description>"DebugFamiliarsLevel"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+268</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>89</ID>
+                  <Description>"DebugResetFailLevel"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+26C</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>90</ID>
+                  <Description>"serverReferenceTimeSet"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+270</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>91</ID>
+                  <Description>"serverReferenceTime"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+274</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>92</ID>
+                  <Description>"ShouldShowRateUsDialog"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+278</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>93</ID>
+                  <Description>"secondsUntilAlphaChests"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>+27C</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>94</ID>
+                  <Description>"shouldShowToS"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+280</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>95</ID>
+                  <Description>"ShouldShowPlatinumLaunchPopup"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+281</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>96</ID>
+                  <Description>"redRubies"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+284</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>97</ID>
+                  <Description>"redRubiesSpent"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+288</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>98</ID>
+                  <Description>"HardCurrency"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+28C</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>99</ID>
+                  <Description>"isFirstPlaythrough"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+290</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>100</ID>
+                  <Description>"&lt;Loaded&gt;k__BackingField"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+291</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>101</ID>
+                  <Description>"IsNewGame"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+292</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>102</ID>
+                  <Description>"InstanceKey"</Description>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+298</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>103</ID>
+                  <Description>"reloadAttempts"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2A0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>104</ID>
+                  <Description>"LastInstanceTimestamp"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2A4</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>105</ID>
+                  <Description>"inited"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2A8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>106</ID>
+                  <Description>"&lt;UserLoadTimeSinceLastSave&gt;k__BackingField"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2AC</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>107</ID>
+                  <Description>"NumUnfinishedTransactions"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2B0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>108</ID>
+                  <Description>"ShowBigPictureToggle"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2B4</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>109</ID>
+                  <Description>"NumAutoCreditCouponsAvailable"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2B8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>110</ID>
+                  <Description>"ActiveUserGameInstance"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2BC</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>111</ID>
+                  <Description>"&lt;NextInstanceUnlockCampaign&gt;k__BackingField"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2C0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>112</ID>
+                  <Description>"LastUserDataReadSeconds"</Description>
+                  <VariableType>8 Bytes</VariableType>
+                  <Address>+2C8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>113</ID>
+                  <Description>"lastTicketUpdateTimeDisplayed"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2D0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>114</ID>
+                  <Description>"isDirty"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2D4</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>115</ID>
+                  <Description>"PreventSave"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2D5</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>116</ID>
+                  <Description>"skippedSaves"</Description>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+2D8</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>117</ID>
+                  <Description>"showSaveErrorBox"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2DC</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>118</ID>
+                  <Description>"saveFailedMessageShown"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2DD</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>119</ID>
+                  <Description>"secondTick"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>+2E0</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>120</ID>
+                  <Description>"lastClickTime"</Description>
+                  <VariableType>Float</VariableType>
+                  <Address>+2E4</Address>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>121</ID>
+                  <Description>"&lt;SwitchingInstances&gt;k__BackingField"</Description>
+                  <VariableType>Byte</VariableType>
+                  <Address>+2E8</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>419</ID>
+              <Description>"💣 GimmeBuffs"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+//code from here to '[DISABLE]' will be used to enable the cheat
+{$lua}
+
+if syntaxcheck then return end
+local method = mono_findMethod('', 'UserBuffHandler', 'SetBuffInventoryCount')
+print (method)
+local args={}
+args[1]={}
+args[1].type=vtDword
+args[1].value = 2
+args[2]={}
+args[2].type=vtDword
+args[2].value = 9999
+local address = buffhandlerptrstring
+
+for x=1, 126, 1 do
+    args[1].value=x
+    args[2].value=9999
+    mono_invoke_method('', method, address,args)
+end
+
+
+if not syntaxcheck then
+   synchronize(createTimer,60,memrec.setActive,false)
+  end
+
+{$asm}
+ 
+[DISABLE]
+//code from here till the end of the code will be used to disable the cheat
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>492</ID>
+              <Description>"💣 2x Levels Per Upgrade"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Shaggy&amp;Send@Sintrix
+[ENABLE]
+
+aobscanregion(twoxherolvl,CrusadersGame.GameScreen.Hero:set_Level,CrusadersGame.GameScreen.Hero:set_Level+34,89 B7 90 03 00 00 48 8B)
+alloc(newmem,$1000,twoxherolvl)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  mov [rdi+00000390],esi
+  inc dword ptr [rdi+00000390]
+  jmp return
+
+twoxherolvl:
+  jmp newmem
+  nop
+return:
+registersymbol(twoxherolvl)
+
+[DISABLE]
+
+twoxherolvl:
+  db 89 B7 90 03 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>491</ID>
+              <Description>"💣 Max Hero Level On Upgrade"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+
+
+aobscanregion(herolvl,CrusadersGame.GameScreen.Hero:set_Level,CrusadersGame.GameScreen.Hero:set_Level+68,4C 63 87 90 03 00 00 48)
+alloc(newmem,$1000,herolvl)
+
+label(code)
+label(return)
+
+newmem:
+mov [rdi+390],#999999
+code:
+  movsxd  r8,dword ptr [rdi+00000390]
+  jmp return
+
+herolvl:
+  jmp newmem
+  nop 2
+return:
+registersymbol(herolvl)
+
+[DISABLE]
+
+herolvl:
+  db 4C 63 87 90 03 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>494</ID>
+              <Description>"💣 Enemies Do Zero Damage"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+[ENABLE]
+CrusadersGame.Defs.MonsterDef:GetAttackDamage:
+db C3
+
+[DISABLE]
+CrusadersGame.Defs.MonsterDef:GetAttackDamage:
+db 55
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>489</ID>
+              <Description>"💣 Infinite Hero Health"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+//Send@Sintrix
+aobscanregion(herohealth,CrusadersGame.GameScreen.Hero:SetHealth+2bb,CrusadersGame.GameScreen.Hero:SetHealth+32b,F2 0F 11 86 B8 03 00 00 E9)
+alloc(newmem,$1000,herohealth)
+
+label(code)
+label(return)
+
+newmem:
+
+code:
+  movss xmm0,[newhp]
+  movsd [rsi+000003B8],xmm0
+  jmp return
+
+newhp:
+dq (double)999999999999999999
+
+herohealth:
+  jmp newmem
+  nop 3
+return:
+registersymbol(herohealth)
+
+[DISABLE]
+
+herohealth:
+  db F2 0F 11 86 B8 03 00 00
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>488</ID>
+              <Description>"💣 Easy Quest Complete"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+//Send@Sintrix
+
+aobscanregion(questremaining,CrusadersGame.GameScreen.AreaLevel:AddQuestProgress,CrusadersGame.GameScreen.AreaLevel:AddQuestProgress+ab,48 63 47 5C 85 C0 0F 8F)
+alloc(newmem,$1000,questremaining)
+
+label(code)
+label(return)
+
+newmem:
+mov [rdi+5C],#-1
+code:
+  movsxd  rax,dword ptr [rdi+5C]
+  test eax,eax
+  jmp return
+
+questremaining:
+  jmp newmem
+  nop
+return:
+registersymbol(questremaining)
+
+[DISABLE]
+
+questremaining:
+  db 48 63 47 5C 85 C0
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>486</ID>
+              <Description>"💣 No Attack &amp; Ultimate Cooldown"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,CrusadersGame.Defs.AttackDef:set_CooldownTimer+42)
+define(bytes,F3 0F 11 AE B8 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,CrusadersGame.Defs.AttackDef:set_CooldownTimer+42)
+
+label(code)
+label(return)
+
+newmem:
+xorps xmm5,xmm5
+code:
+  movss [rsi+000000B8],xmm5
+  jmp return
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>482</ID>
+              <Description>"💣 Auto Click"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,CrusadersGame.GameScreen.Area:Update+83a)
+define(bytes,48 8B 86 30 02 00 00)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,CrusadersGame.GameScreen.Area:Update+83a)
+
+label(code)
+label(return)
+
+newmem:
+mov [rsi+230],#99999
+
+code:
+  mov rax,[rsi+00000230]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>485</ID>
+              <Description>"💣 Instant Max Click Damage"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@sintrix
+define(address,CrusadersGame.GameScreen.ActiveCampaignData:FutureClickLevelCost+66)
+define(bytes,4C 63 B0 10 01 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,CrusadersGame.GameScreen.ActiveCampaignData:FutureClickLevelCost+66)
+
+label(code)
+label(return)
+
+newmem:
+mov [rax+110],#1410065407
+
+code:
+  movsxd  r14,dword ptr [rax+00000110]
+  jmp return
+
+address:
+  jmp newmem
+  nop 2
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+
+dealloc(*)
+
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>461</ID>
+              <Description>"💣 Free Click Damage Upgrades"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send
+[ENABLE]
+CrusadersGame.GameScreen.ActiveCampaignData:FutureClickLevelCost+103:
+db 90 90 90
+
+[DISABLE]
+CrusadersGame.GameScreen.ActiveCampaignData:FutureClickLevelCost+103:
+db 44 3B F0
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>483</ID>
+              <Description>"💣 Enable Damage Modifier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Send@Sintrix
+define(address,CrusadersGame.GameScreen.Hero:AttackBuffedDamage+1c3)
+define(bytes,F3 41 0F 10 45 78)
+
+[ENABLE]
+
+
+assert(address,bytes)
+alloc(newmem,$1000,CrusadersGame.GameScreen.Hero:AttackBuffedDamage+1c3)
+registersymbol(dmod)
+label(code return dmod)
+
+newmem:
+
+code:
+  movss xmm0,[dmod]
+  jmp return
+
+dmod:
+dd (float)2
+
+address:
+  jmp newmem
+  nop
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>484</ID>
+                  <Description>"Set Damage Modifier"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>dmod</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>479</ID>
+              <Description>"💣 Enable Game Speed Modifier"</Description>
+              <Options moHideChildren="1"/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>//Shaggy&amp;Send@Sintrix
+define(address,GameManager:GameUpdate+1e7)
+define(bytes,F3 0F 10 8E 88 00 00 00)
+
+[ENABLE]
+
+assert(address,bytes)
+alloc(newmem,$1000,GameManager:GameUpdate+1e7)
+registersymbol(gspeed)
+label(code return gspeed)
+
+newmem:
+
+code:
+  movss xmm1,[gspeed]
+  jmp return
+
+gspeed:
+dd (float)5
+
+address:
+  jmp newmem
+  nop 3
+return:
+
+[DISABLE]
+
+address:
+  db bytes
+
+unregistersymbol(*)
+dealloc(*)
+
+</AssemblerScript>
+              <CheatEntries>
+                <CheatEntry>
+                  <ID>480</ID>
+                  <Description>"Set Game Speed"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>Float</VariableType>
+                  <Address>gspeed</Address>
+                </CheatEntry>
+              </CheatEntries>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>459</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>786</ID>
+      <Description>"💥 Author: Sintrix (Shaggy &amp; Send)"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>788</ID>
+      <Description>"⚡Table Version: 1.3.0.4"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>454</ID>
+      <Description>"🞂 Process: IdleDragons.exe"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>455</ID>
+      <Description>"🞂 Build: 627690"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>787</ID>
+      <Description>"✔ Verify Game Build"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://steamdb.info/app/627690/")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>789</ID>
+      <Description>"⚡Website: https://sintrix.net"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>460</ID>
+      <Description>"⚡ Sintrix Discord [Support, Quicker Updates, Requests, + More!]"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+{$lua}
+shellExecute("https://discord.gg/NTFcdAUWxb")
+
+{$asm}
+[DISABLE]
+
+
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>458</ID>
+      <Description>"--------------------------------"</Description>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <CheatCodes>
+    <CodeEntry>
+      <Description>Change of mov [rax],rdx</Description>
+      <AddressString>1DA6A25345F</AddressString>
+      <Before>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>48</Byte>
+        <Byte>8B</Byte>
+        <Byte>11</Byte>
+      </Before>
+      <Actual>
+        <Byte>48</Byte>
+        <Byte>89</Byte>
+        <Byte>10</Byte>
+      </Actual>
+      <After>
+        <Byte>48</Byte>
+        <Byte>8B</Byte>
+        <Byte>49</Byte>
+        <Byte>08</Byte>
+        <Byte>48</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of add eax,edi</Description>
+      <AddressString>1DA6A2790B1</AddressString>
+      <Before>
+        <Byte>80</Byte>
+        <Byte>10</Byte>
+        <Byte>01</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Before>
+      <Actual>
+        <Byte>03</Byte>
+        <Byte>C7</Byte>
+      </Actual>
+      <After>
+        <Byte>44</Byte>
+        <Byte>3B</Byte>
+        <Byte>F0</Byte>
+        <Byte>0F</Byte>
+        <Byte>8C</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of cmp r14d,eax</Description>
+      <AddressString>1DA6A2790B3</AddressString>
+      <Before>
+        <Byte>01</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>03</Byte>
+        <Byte>C7</Byte>
+      </Before>
+      <Actual>
+        <Byte>44</Byte>
+        <Byte>3B</Byte>
+        <Byte>F0</Byte>
+      </Actual>
+      <After>
+        <Byte>0F</Byte>
+        <Byte>8C</Byte>
+        <Byte>6C</Byte>
+        <Byte>FF</Byte>
+        <Byte>FF</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>Change of mov r11,Engine.Numeric.Quad:op_Addition</Description>
+      <AddressString>1DA6A252A76</AddressString>
+      <Before>
+        <Byte>AD</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Before>
+      <Actual>
+        <Byte>49</Byte>
+        <Byte>BB</Byte>
+        <Byte>00</Byte>
+        <Byte>CE</Byte>
+        <Byte>55</Byte>
+        <Byte>5A</Byte>
+        <Byte>DA</Byte>
+        <Byte>01</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>41</Byte>
+        <Byte>FF</Byte>
+        <Byte>D3</Byte>
+        <Byte>41</Byte>
+        <Byte>FF</Byte>
+      </After>
+    </CodeEntry>
+  </CheatCodes>
+  <UserdefinedSymbols/>
+</CheatTable>
